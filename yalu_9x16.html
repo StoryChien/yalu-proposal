@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>天母雅廬｜屋主專屬委託前銷售提案（9:16 動態版）</title>
+<style>
+  /* =========================================================
+     QUIET ARCHITECTURAL EDITORIAL · 9:16 VERTICAL CINEMA
+     Palette: #1A2024 Charcoal | #F6F4F0 Ivory | #2C4238 Pine | #A6895B Bronze
+     ========================================================= */
+  :root {
+    --font-serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+    --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --font-mono: "Cascadia Mono", "Consolas", monospace;
+
+    --ivory: #F6F4F0;
+    --charcoal: #1A2024;
+    --pine: #2C4238;
+    --bronze: #A6895B;
+    --bronze-hi: #D4BA8B;
+    --ink: #22262A;
+    --muted: #5C646B;
+    --sand: #ECE7DF;
+    --border: #D6CFC4;
+    --alert: #A04030;
+
+    --outer-bg: #111518;
+    --hud-ink: #F6F4F0;
+    --hud-dim: rgba(246, 244, 240, 0.56);
+    --hud-border: rgba(246, 244, 240, 0.18);
+    --hud-pill: rgba(26, 32, 36, 0.55);
+    --hud-accent: #D4BA8B;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--outer-bg);
+    font-family: var(--font-sans);
+    color: var(--ink);
+    user-select: none;
+    touch-action: none;
+    transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 9:16 Precision Vertical Stage (540 × 960 Logical) */
+  #viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 540px;
+    height: 960px;
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(1);
+    overflow: hidden;
+    background: var(--charcoal);
+    box-shadow: 0 28px 96px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(166, 137, 91, 0.18);
+    outline: none;
+    transition: background-color 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Ambient Canvas Layer + Foreground Interactive Match-Cut Layer */
+  #bg-canvas, #fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 540px;
+    height: 960px;
+    display: block;
+    pointer-events: none;
+  }
+  #bg-canvas { z-index: 1; }
+  #fx-canvas { z-index: 6; }
+
+  /* Subtle Story Progress Bars (Instagram/Editorial Style Top Hairline) */
+  .story-bars {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    right: 20px;
+    height: 2.5px;
+    display: flex;
+    gap: 4px;
+    z-index: 45;
+    pointer-events: none;
+  }
+  .story-seg {
+    flex: 1;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--hud-border);
+    overflow: hidden;
+  }
+  .story-seg-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--hud-accent);
+    transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .story-seg.done .story-seg-fill { width: 100%; }
+  .story-seg.curr .story-seg-fill { width: 100%; }
+
+  /* Top Compact Architectural HUD */
+  .hud-top {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    right: 24px;
+    height: 32px;
+    z-index: 42;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    color: var(--hud-ink);
+    transition: color 0.5s ease;
+  }
+  .hud-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    color: var(--hud-dim);
+  }
+  .hud-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--hud-accent);
+  }
+  .hud-cut-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--hud-border);
+    background: var(--hud-pill);
+    font-size: 10px;
+    color: var(--hud-accent);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .hud-cut-pill.show { opacity: 1; transform: translateY(0); }
+
+  .hud-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: auto;
+  }
+  .hud-btn {
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--hud-border);
+    background: var(--hud-pill);
+    backdrop-filter: blur(8px);
+    color: var(--hud-ink);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .hud-btn:hover, .hud-btn.on {
+    border-color: var(--hud-accent);
+    color: var(--hud-accent);
+  }
+
+  /* Bottom HUD (Strict Bottom-Right Page Number) */
+  .hud-bottom {
+    position: absolute;
+    bottom: 14px;
+    left: 24px;
+    right: 24px;
+    height: 32px;
+    z-index: 42;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    color: var(--hud-ink);
+    transition: color 0.5s ease;
+  }
+  .hud-nav-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: auto;
+  }
+  .mini-arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--hud-border);
+    background: var(--hud-pill);
+    color: var(--hud-ink);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .mini-arrow:hover { border-color: var(--hud-accent); transform: scale(1.06); }
+  .hud-hint {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--hud-dim);
+  }
+  .hud-page {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: auto;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+  .hud-page span.tot { color: var(--hud-dim); font-weight: 400; }
+
+  /* =========================================================
+     SCENES CONTAINER & CHOREOGRAPHED TRANSITIONS
+     ========================================================= */
+  #scenes {
+    position: absolute;
+    inset: 0;
+    width: 540px;
+    height: 960px;
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 540px;
+    height: 960px;
+    padding: 66px 30px 58px 30px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.48s;
+  }
+  .scene.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+  }
+  .scene.exiting {
+    opacity: 0;
+    visibility: visible;
+    pointer-events: none;
+    transition: opacity 0.26s ease-in, visibility 0s linear 0.28s;
+  }
+
+  .scene .k {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .scene.active .k { opacity: 1; transform: translate3d(0, 0, 0); }
+  .scene.exiting .k {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+    transition: opacity 0.22s ease-in, transform 0.24s ease-in;
+    transition-delay: 0s !important;
+  }
+  .scene.active .k1 { transition-delay: 0.06s; }
+  .scene.active .k2 { transition-delay: 0.14s; }
+  .scene.active .k3 { transition-delay: 0.22s; }
+  .scene.active .k4 { transition-delay: 0.30s; }
+  .scene.active .k5 { transition-delay: 0.38s; }
+  .scene.active .k6 { transition-delay: 0.46s; }
+
+  /* Shared Quiet-Luxury Editorial Typography */
+  .theme-dark { color: #F6F4F0; }
+  .theme-pine { color: #F6F4F0; }
+  .theme-ivory { color: var(--ink); }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--bronze);
+    margin-bottom: 10px;
+  }
+  .theme-dark .eyebrow, .theme-pine .eyebrow { color: var(--bronze-hi); }
+  .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .h-title {
+    font-family: var(--font-serif);
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+  .h-title .ac { color: var(--pine); }
+  .h-title .br { color: var(--bronze); }
+  .theme-dark .h-title .br, .theme-pine .h-title .br { color: var(--bronze-hi); }
+
+  .h-lead {
+    font-size: 14px;
+    line-height: 1.66;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .theme-dark .h-lead, .theme-pine .h-lead { color: rgba(246, 244, 240, 0.78); }
+
+  .rule-gold {
+    width: 34px;
+    height: 2px;
+    background: var(--bronze);
+    margin-bottom: 16px;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid rgba(214, 207, 196, 0.8);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(26, 32, 36, 0.045);
+  }
+  .card-dark {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(212, 186, 139, 0.22);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+  }
+  .card-sand {
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .foot-note {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    line-height: 1.48;
+    color: var(--muted);
+  }
+  .theme-dark .foot-note, .theme-pine .foot-note {
+    border-top-color: rgba(246, 244, 240, 0.14);
+    color: rgba(246, 244, 240, 0.6);
+  }
+
+  .live-canvas-box {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+  .live-canvas-box canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* =========================================================
+     PER-SCENE VERTICAL COMPOSITIONS (540 × 960 SAFE FIT)
+     ========================================================= */
+  /* Scene 01: Charcoal Cover */
+  .s01-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .s01-title {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+  }
+  .s01-title span {
+    display: block;
+    font-size: 30px;
+    color: var(--bronze-hi);
+    margin-top: 6px;
+  }
+  .s01-addr {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(246, 244, 240, 0.82);
+    margin-bottom: 28px;
+  }
+  .s01-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .s01-kpi {
+    padding: 16px 16px;
+    border-top: 2px solid var(--bronze);
+  }
+  .s01-kpi .v {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--bronze-hi);
+    line-height: 1.15;
+  }
+  .s01-kpi.white .v { color: #FFFFFF; }
+  .s01-kpi .l {
+    font-size: 12px;
+    color: rgba(246, 244, 240, 0.74);
+    margin-top: 5px;
+  }
+  .s01-agent {
+    padding-top: 14px;
+    border-top: 1px solid rgba(246, 244, 240, 0.16);
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(246, 244, 240, 0.92);
+  }
+  .s01-agent-head {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .co-grid {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 3px 8px;
+    font-size: 11.4px;
+    line-height: 1.44;
+    color: rgba(246, 244, 240, 0.72);
+  }
+  .co-grid .lbl {
+    color: var(--bronze-hi);
+    font-weight: 600;
+    text-align: justify;
+    text-align-last: justify;
+  }
+  .s01-cta {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 186, 139, 0.5);
+    background: rgba(166, 137, 91, 0.14);
+    color: var(--bronze-hi);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    width: fit-content;
+    cursor: pointer;
+  }
+  .s01-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bronze-hi);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(212, 186, 139, 0.7); }
+    70% { box-shadow: 0 0 0 9px rgba(212, 186, 139, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 186, 139, 0); }
+  }
+
+  /* Scene 02: Value Proposition */
+  .s02-quote {
+    padding: 17px 18px;
+    border-left: 3px solid var(--pine);
+    background: #E7ECE8;
+    border-radius: 0 12px 12px 0;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.62;
+    color: var(--pine);
+    margin-bottom: 16px;
+  }
+  .s02-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+  }
+  .s02-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 20px;
+    border-left: 3.5px solid var(--bronze);
+  }
+  .s02-item.pine { border-left-color: var(--pine); }
+  .s02-item.dark { border-left-color: var(--charcoal); }
+  .s02-item h3 {
+    font-family: var(--font-serif);
+    font-size: 17.5px;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .s02-item p { font-size: 13.8px; line-height: 1.6; color: var(--muted); }
+
+  /* Scene 03: Area Breakdown */
+  .s03-spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+    flex: 1;
+    align-content: stretch;
+  }
+  .s03-spec {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 13px 14px;
+    background: #FFFFFF;
+    border: 1px solid rgba(214, 207, 196, 0.75);
+    border-radius: 10px;
+  }
+  .s03-spec .k { font-size: 11px; color: var(--muted); opacity: 1; transform: none; transition: none; }
+  .s03-spec .v { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--charcoal); margin-top: 3px; }
+  .s03-spec .v.g { color: var(--pine); }
+  .s03-spec .v.b { color: var(--bronze); }
+  .s03-pending {
+    margin: 14px 0 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #EFE9DF;
+    border-left: 3px solid var(--bronze);
+    font-size: 12px;
+    line-height: 1.52;
+    color: #5A4728;
+  }
+
+  /* Scene 04: 5 Core Advantages (Deep Pine Stage) */
+  .s04-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 6px 0 12px;
+  }
+  .s04-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid rgba(212, 186, 139, 0.2);
+  }
+  .s04-num {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--bronze-hi);
+    flex-shrink: 0;
+  }
+  .s04-row h3 { font-family: var(--font-serif); font-size: 16px; color: #FFFFFF; margin-bottom: 4px; }
+  .s04-row p { font-size: 12.8px; line-height: 1.52; color: rgba(246, 244, 240, 0.78); }
+
+  /* Scene 05: Lifestyle Radar + 4 Modules */
+  .s05-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0 12px;
+    align-content: stretch;
+  }
+  .s05-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px 15px;
+    border-top: 2.5px solid var(--pine);
+  }
+  .s05-card.b { border-top-color: var(--bronze); }
+  .s05-card .tag { font-size: 10.5px; font-weight: 700; color: var(--bronze); letter-spacing: 0.08em; margin-bottom: 5px; }
+  .s05-card h3 { font-family: var(--font-serif); font-size: 15px; color: var(--charcoal); margin-bottom: 6px; line-height: 1.3; }
+  .s05-card p { font-size: 12.2px; line-height: 1.52; color: var(--muted); }
+
+  /* Scene 06: Market Diagnosis */
+  .s06-steps {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 8px 0 14px;
+  }
+  .s06-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 20px;
+    border-left: 3.5px solid var(--bronze-hi);
+  }
+  .s06-box.pine { border-left-color: #77B89A; }
+  .s06-tag { font-size: 11.5px; letter-spacing: 0.12em; color: var(--bronze-hi); font-weight: 600; margin-bottom: 6px; }
+  .s06-box h3 { font-family: var(--font-serif); font-size: 17.5px; color: #FFFFFF; margin-bottom: 7px; }
+  .s06-box p { font-size: 13.5px; line-height: 1.6; color: rgba(246, 244, 240, 0.80); }
+
+  /* Scene 07: Community Comps (0筆) */
+  .s07-hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 18px;
+    background: var(--pine);
+    color: #FFFFFF;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .s07-zero {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--bronze-hi);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .s07-hero-txt h3 { font-family: var(--font-serif); font-size: 16.5px; margin-bottom: 4px; }
+  .s07-hero-txt p { font-size: 12.2px; line-height: 1.48; color: rgba(246, 244, 240, 0.82); }
+  .comp-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.8px;
+    background: #FFFFFF;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .comp-tbl th {
+    background: var(--charcoal);
+    color: #FFFFFF;
+    font-weight: 600;
+    text-align: left;
+    padding: 9px 9px;
+    font-size: 11px;
+  }
+  .comp-tbl td {
+    padding: 11px 9px;
+    border-bottom: 1px solid #EAE5DC;
+    line-height: 1.44;
+    vertical-align: middle;
+  }
+  .comp-tbl tr:nth-child(even) td { background: #FAF8F4; }
+  .comp-tbl tr:last-child td { border-bottom: none; }
+  .s07-note-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 14px 0 12px;
+    padding: 15px 17px;
+    border-left: 3.5px solid var(--bronze);
+    background: #FFFFFF;
+    border-radius: 0 10px 10px 0;
+    font-size: 12.8px;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+  .s07-note-card strong { color: var(--pine); }
+  .tag-excl { color: var(--alert); font-weight: 700; }
+  .tag-ref { color: var(--pine); font-weight: 700; }
+  .tag-gold { color: #8A6A38; font-weight: 700; }
+
+  /* Scene 08: Nearby Comps Chart + Summary */
+  .s08-summary {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0 12px;
+    padding: 15px 17px;
+    border-left: 3.5px solid var(--bronze);
+    background: #FFFFFF;
+    border-radius: 0 10px 10px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .s08-summary strong { color: var(--pine); }
+  .s08-cross-note {
+    font-size: 11.8px;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px dashed rgba(214, 207, 196, 0.9);
+  }
+
+  /* Scene 09: Interactive 6-Competitor Scatter Plot */
+  .s09-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .comp-chip {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 11.8px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .comp-chip.active, .comp-chip:hover {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #FFFFFF;
+  }
+  .s09-detail {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 12px 0;
+    padding: 14px 16px;
+    border-left: 3.5px solid var(--pine);
+    background: #FFFFFF;
+    border-radius: 0 10px 10px 0;
+  }
+  .s09-detail h4 { font-family: var(--font-serif); font-size: 15.5px; color: var(--charcoal); margin-bottom: 5px; }
+  .s09-detail .meta { font-size: 12px; color: var(--bronze); font-weight: 600; margin-bottom: 6px; }
+  .s09-detail p { font-size: 12.8px; line-height: 1.56; color: var(--muted); }
+  .s09-detail p b { color: var(--pine); }
+
+  /* Scene 10: Interactive Pricing & Net-Proceeds Slider */
+  .s10-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tier-btn {
+    padding: 9px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 186, 139, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: #F6F4F0;
+    font-family: var(--font-sans);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .tier-btn.active {
+    background: var(--bronze);
+    border-color: var(--bronze-hi);
+    color: #161C1F;
+  }
+  .tier-btn .tl { font-size: 10.5px; opacity: 0.85; }
+  .tier-btn .tv { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; margin-top: 2px; }
+  .tier-btn .tu { font-size: 10px; opacity: 0.8; margin-top: 1px; }
+
+  .s10-calc {
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: rgba(16, 23, 21, 0.65);
+    border: 1px solid rgba(212, 186, 139, 0.35);
+    margin-bottom: 10px;
+  }
+  .s10-slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .s10-price-big {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--bronze-hi);
+  }
+  .s10-unit { font-size: 12.5px; color: #9ED6BA; font-weight: 600; }
+  .s10-range {
+    width: 100%;
+    accent-color: #D4BA8B;
+    height: 6px;
+    cursor: pointer;
+    margin: 4px 0 11px;
+  }
+  .s10-readouts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .s10-ro {
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .s10-ro .k { font-size: 10.5px; color: rgba(246, 244, 240, 0.68); opacity: 1; transform: none; transition: none; }
+  .s10-ro .v { font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: #FFFFFF; margin-top: 2px; }
+  .s10-ro .v.hi { color: var(--bronze-hi); }
+
+  .s10-tax-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tax-tab-btn {
+    padding: 8px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(212, 186, 139, 0.32);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(246, 244, 240, 0.85);
+    font-family: var(--font-sans);
+    font-size: 11.8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tax-tab-btn.active {
+    background: #FFFFFF;
+    border-color: var(--bronze-hi);
+    color: #161C1F;
+  }
+  .s10-tax-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(246, 244, 240, 0.14);
+    font-size: 11.8px;
+    line-height: 1.54;
+    color: rgba(246, 244, 240, 0.86);
+    margin-bottom: 10px;
+  }
+  .s10-tax-card b { color: var(--bronze-hi); }
+  .tax-panel { display: none; }
+  .tax-panel.active { display: block; }
+  .tax-common {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(246, 244, 240, 0.15);
+    color: rgba(246, 244, 240, 0.92);
+  }
+
+  /* Scene 11: Interactive 7F / Rooftop Blueprint */
+  .s11-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .floor-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .floor-btn.active {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #FFFFFF;
+  }
+  .s11-legal {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #EFE9DF;
+    color: #5A4728;
+    font-size: 11.2px;
+    line-height: 1.48;
+    text-align: center;
+    font-weight: 600;
+  }
+  .s11-scenarios {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+    align-content: stretch;
+  }
+  .s11-sc {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px 14px;
+    border-top: 2.5px solid var(--pine);
+  }
+  .s11-sc.b { border-top-color: var(--bronze); }
+  .s11-sc h4 { font-family: var(--font-serif); font-size: 14.5px; color: var(--charcoal); margin-bottom: 5px; }
+  .s11-sc p { font-size: 12.2px; line-height: 1.52; color: var(--muted); }
+
+  /* Scene 12: Buyers + Marketing + 5-Step Flow */
+  .s12-buyers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .s12-b {
+    padding: 12px 13px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--pine);
+    border-radius: 9px;
+  }
+  .s12-b.g { border-left-color: var(--bronze); }
+  .s12-b h4 { font-family: var(--font-serif); font-size: 13.8px; color: var(--charcoal); margin-bottom: 4px; }
+  .s12-b p { font-size: 11.8px; line-height: 1.45; color: var(--muted); }
+  .s12-mkt {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .s12-m {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--charcoal);
+    color: #F6F4F0;
+    border-left: 3.5px solid var(--bronze-hi);
+  }
+  .s12-m h4 { font-family: var(--font-serif); font-size: 14.8px; color: var(--bronze-hi); margin-bottom: 4px; }
+  .s12-m p { font-size: 12.2px; line-height: 1.52; color: rgba(246, 244, 240, 0.84); }
+
+  /* Scene 13: Agent Portrait + 150B Company + Track + 4 Promises */
+  .s13-top {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 11px;
+  }
+  .s13-photo {
+    width: 102px;
+    height: 132px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid var(--bronze);
+    flex-shrink: 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  }
+  .s13-id h3 { font-family: var(--font-serif); font-size: 21px; color: #FFFFFF; margin-bottom: 3px; }
+  .s13-id .role { font-size: 11.8px; color: var(--bronze-hi); margin-bottom: 7px; }
+  .s13-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .s13-badge {
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 186, 139, 0.28);
+    font-size: 10.5px;
+    color: #F6F4F0;
+  }
+  .s13-co {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .s13-co-box {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(44, 66, 56, 0.55);
+    border: 1px solid rgba(212, 186, 139, 0.25);
+  }
+  .s13-co-box .v { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--bronze-hi); line-height: 1.15; }
+  .s13-co-box .l { font-size: 10.6px; color: rgba(246, 244, 240, 0.78); margin-top: 2px; }
+  .s13-track {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .s13-tcard {
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 186, 139, 0.22);
+    border-left: 3px solid var(--bronze);
+  }
+  .s13-tcard.q { border-left-color: #77B89A; }
+  .s13-tcard .tt { font-size: 10.8px; font-weight: 700; color: var(--bronze-hi); margin-bottom: 3px; }
+  .s13-tcard.q .tt { color: #9ED6BA; }
+  .s13-tcard p { font-size: 11px; line-height: 1.44; color: rgba(246, 244, 240, 0.84); }
+  .s13-promises {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .s13-pr {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 11.8px;
+    line-height: 1.4;
+    color: rgba(246, 244, 240, 0.88);
+  }
+  .s13-pr b { color: var(--bronze-hi); flex-shrink: 0; }
+  .co-foot {
+    padding-top: 8px;
+    font-size: 10.2px;
+    line-height: 1.48;
+  }
+  .co-foot-grid {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 2px 8px;
+  }
+  .co-foot-grid .lbl {
+    color: var(--bronze-hi);
+    font-weight: 600;
+    text-align: justify;
+    text-align-last: justify;
+  }
+
+  /* Scene 14: 60-Day Timeline + Direct LINE Conversion */
+  .s14-tl {
+    position: relative;
+    padding-left: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 11px;
+  }
+  .s14-tl::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 1.5px;
+    background: linear-gradient(180deg, var(--bronze-hi), rgba(166, 137, 91, 0.25));
+  }
+  .s14-step {
+    position: relative;
+    padding: 7.5px 11px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(246, 244, 240, 0.1);
+  }
+  .s14-step::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bronze-hi);
+    box-shadow: 0 0 10px rgba(212, 186, 139, 0.65);
+  }
+  .s14-step .st { font-size: 11.2px; font-weight: 700; color: var(--bronze-hi); margin-bottom: 2px; }
+  .s14-step .sd { font-size: 11.5px; line-height: 1.38; color: rgba(246, 244, 240, 0.84); }
+
+  .s14-contact {
+    padding: 12px 13px;
+    border-radius: 14px;
+    background: #111518;
+    border: 1px solid var(--bronze);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .s14-qr-wrap {
+    width: 92px;
+    height: 92px;
+    padding: 4px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .s14-qr-wrap img { width: 100%; height: 100%; display: block; }
+  .s14-info { flex: 1; min-width: 0; }
+  .s14-info h4 { font-family: var(--font-serif); font-size: 15.5px; color: #FFFFFF; margin-bottom: 4px; }
+  .s14-info .lic {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 1.5px 6px;
+    font-size: 9.8px;
+    color: rgba(246, 244, 240, 0.68);
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+  .s14-info .lic .lbl {
+    color: var(--bronze-hi);
+    font-weight: 600;
+    text-align: justify;
+    text-align-last: justify;
+  }
+  .s14-actions { display: flex; gap: 7px; }
+  .cta-line {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: #2C4238;
+    border: 1px solid var(--bronze-hi);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .cta-line:hover { background: #385548; }
+  .cta-tel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: rgba(212, 186, 139, 0.16);
+    border: 1px solid rgba(212, 186, 139, 0.45);
+    color: var(--bronze-hi);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Overview Index Drawer */
+  #index-drawer {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: rgba(20, 25, 28, 0.96);
+    backdrop-filter: blur(14px);
+    padding: 58px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+  }
+  #index-drawer.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.24s ease, visibility 0s linear 0s;
+  }
+  .idx-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    color: #FFFFFF;
+  }
+  .idx-top h3 { font-family: var(--font-serif); font-size: 18px; }
+  .idx-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    overflow-y: auto;
+  }
+  .idx-item {
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(246, 244, 240, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #F6F4F0;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .idx-item.curr, .idx-item:hover {
+    border-color: var(--bronze-hi);
+    background: rgba(166, 137, 91, 0.18);
+  }
+  .idx-item .n { font-family: var(--font-mono); font-size: 10.5px; color: var(--bronze-hi); margin-bottom: 3px; }
+  .idx-item .t { font-size: 12.2px; line-height: 1.35; }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage" tabindex="0">
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Story Progress Bar -->
+    <div class="story-bars" id="story-bars"></div>
+
+    <!-- Top Architectural HUD -->
+    <header class="hud-top">
+      <div class="hud-brand">
+        <span class="hud-dot"></span>
+        <span>天母雅廬</span>
+        <span class="hud-cut-pill" id="hud-cut-pill"></span>
+      </div>
+      <div class="hud-btns">
+        <button class="hud-btn" id="btn-auto" title="自動播放（便於錄製 9:16 短影音，快捷鍵 A）">▶ 自動</button>
+        <button class="hud-btn" id="btn-audio" title="靜奢聲景開關（快捷鍵 M）">♪ 聲景</button>
+        <button class="hud-btn" id="btn-fs" title="全螢幕切換（快捷鍵 F）">⛶</button>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         14 VERTICAL 9:16 QUIET-LUXURY SCENES
+         ======================================================= -->
+    <main id="scenes">
+
+      <!-- SCENE 01: COVER -->
+      <section class="scene theme-dark active" data-i="0" data-theme="dark">
+        <div class="s01-body">
+          <div class="eyebrow k k1">屋主專屬委託前銷售提案 ｜ 2026 年 11 月</div>
+          <h1 class="s01-title k k2">
+            天母雅廬
+            <span>頂樓空中花園私邸</span>
+          </h1>
+          <div class="rule-gold k k2"></div>
+          <p class="s01-addr k k3">
+            臺北市士林區天母東路<br>
+            74.93 坪含獨立坡道平面車位・實坪價值重塑暨 60 日高速銷售計畫
+          </p>
+
+          <div class="s01-grid k k4">
+            <div class="card-dark s01-kpi">
+              <div class="v">64.69 坪</div>
+              <div class="l">合法主建物＋陽台實坪</div>
+            </div>
+            <div class="card-dark s01-kpi white">
+              <div class="v">96.2%</div>
+              <div class="l">扣車實坪占比（公設 3.8%）</div>
+            </div>
+            <div class="card-dark s01-kpi">
+              <div class="v">6,980 萬</div>
+              <div class="l">現行公開開價</div>
+            </div>
+            <div class="card-dark s01-kpi white">
+              <div class="v">0 元</div>
+              <div class="l">一般委託前置成本</div>
+            </div>
+          </div>
+
+          <div class="s01-agent k k5">
+            <div class="s01-agent-head">圓璽不動產股份有限公司（中信房屋天母忠誠加盟店）</div>
+            <div class="co-grid">
+              <span class="lbl">專案經理</span><span>簡琛祐　0916-601-973（團隊年總銷 150 億）</span>
+              <span class="lbl">公司地址</span><span>台北市士林區忠誠路二段114-1號</span>
+              <span class="lbl">公司電話</span><span>02-2875-6777</span>
+            </div>
+          </div>
+
+          <div class="s01-cta k k6" id="btn-start">
+            <span class="s01-pulse"></span>
+            <span>點擊或向上滑動開啟提案 →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 02: PURPOSE -->
+      <section class="scene theme-ivory" data-i="1" data-theme="ivory">
+        <div class="eyebrow k k1">01 ｜ 提案目的</div>
+        <h2 class="h-title k k2">換一種呈現方式，把<br><span class="ac">看屋人潮轉成真實出價</span></h2>
+        <div class="rule-gold k k2"></div>
+        <div class="s02-quote k k3">
+          目前市場已有四家同業同步刊登 6,980 萬，買方不缺制式規格表；雅廬需要的是能把「64.69 坪純實坪與頂樓花園」講透，並如實回報市場水溫的專業窗口。
+        </div>
+        <div class="s02-list">
+          <div class="card s02-item k k3">
+            <h3>屋主 0 元前置成本</h3>
+            <p>多簽一份一般委託完全不影響現有四家通路，免預付任何費用，唯有透過我方成功簽約成交才依法計收服務費。</p>
+          </div>
+          <div class="card s02-item pine k k4">
+            <h3>稅費先算清・掌握實拿底線</h3>
+            <p>簽約與收斡前先把房地合一、舊制財交、土增稅與規費拆解透明，讓您每一筆出價都能精準換算最後實際落袋金額。</p>
+          </div>
+          <div class="card s02-item dark k k5">
+            <h3>導入 150 億全新買方池</h3>
+            <p>結合設計空間策展、一鏡到底開箱影音與中信暨圓璽百億聯賣系統，觸及傳統看板難以觸及的高資產自住客。</p>
+          </div>
+        </div>
+        <div class="foot-note k k6">一般委託零前置成本，所有出價評估與成交決策均以屋主最終意願為準。</div>
+      </section>
+
+      <!-- SCENE 03: PROPERTY SPECS + LIVE ANIMATED AREA CHART -->
+      <section class="scene theme-ivory" data-i="2" data-theme="ivory">
+        <div class="eyebrow k k1">02 ｜ 權狀拆解與口徑驗算</div>
+        <h2 class="h-title k k2">扣車公設僅 <span class="ac">3.8%</span>，<br>實坪媲美百坪新成屋</h2>
+        <div class="live-canvas-box card k k3" style="height:232px;padding:6px;">
+          <canvas id="cv-area"></canvas>
+        </div>
+        <div class="s03-spec-grid k k4">
+          <div class="s03-spec">
+            <div class="k">權狀總坪 / 扣車坪數</div>
+            <div class="v">74.93 / 67.23 坪</div>
+          </div>
+          <div class="s03-spec">
+            <div class="k">扣車開價單價（車計 350 萬）</div>
+            <div class="v g">98.62 萬/坪</div>
+          </div>
+          <div class="s03-spec">
+            <div class="k">樓層戶數與屋齡</div>
+            <div class="v" style="font-size:15px;">7/7 樓・雙併 28 戶・41.5 年</div>
+          </div>
+          <div class="s03-spec">
+            <div class="k">土地持分（第參種商業區）</div>
+            <div class="v b">14.74 坪</div>
+          </div>
+          <div class="s03-spec">
+            <div class="k">現況格局（含頂加 1 房 1 廳 1 衛）</div>
+            <div class="v">4 房 3 廳 3.5 衛</div>
+          </div>
+          <div class="s03-spec">
+            <div class="k">月管理費（含獨立坡平車位）</div>
+            <div class="v g">1,800 元 / 月</div>
+          </div>
+        </div>
+        <div class="s03-pending k k5">
+          <strong>[待補項目]</strong>：屋主原始買進價與取得年月（精算稅費）、頂樓防水保養紀錄、室內最新裝修明細。
+        </div>
+        <div class="foot-note k k6">
+          驗算公式：主建物 54.54＋陽台 10.15＋公設 2.54＋車位 7.70 = 74.93 坪；扣車單價 = (6,980 − 350) ÷ 67.23 = 98.62 萬/坪。
+        </div>
+      </section>
+
+      <!-- SCENE 04: 5 CORE ADVANTAGES (PINE FOREST STAGE) -->
+      <section class="scene theme-pine" data-i="3" data-theme="pine">
+        <div class="eyebrow k k1">03 ｜ 五大稀缺數字亮點</div>
+        <h2 class="h-title k k2">高資產買方最有感的<span class="br">五道護城河</span></h2>
+        <div class="rule-gold k k2"></div>
+        <div class="s04-list">
+          <div class="s04-row k k2">
+            <div class="s04-num">01</div>
+            <div>
+              <h3>96.2% 極致空間坪效</h3>
+              <p>公設僅 2.54 坪，合法主建物加陽台達 64.69 坪，對比現今 35% 公設新大樓，空間尺度直逼百坪豪宅。</p>
+            </div>
+          </div>
+          <div class="s04-row k k3">
+            <div class="s04-num">02</div>
+            <div>
+              <h3>25 米永久棟距・三面採光</h3>
+              <p>正天母東路第一排座北朝南，邊間全室與衛浴皆開窗，採光與自然通風在同區極為稀缺。</p>
+            </div>
+          </div>
+          <div class="s04-row k k4">
+            <div class="s04-num">03</div>
+            <div>
+              <h3>獨立內梯・頂樓空中花園</h3>
+              <p>合法 3 房外享獨立內梯銜接頂樓起居空間與景觀露臺，兼具別墅立體生活感與華廈電梯便利。</p>
+            </div>
+          </div>
+          <div class="s04-row k k5">
+            <div class="s04-num">04</div>
+            <div>
+              <h3>14.74 坪商三精華土地持分</h3>
+              <p>坐落天母東路核心第參種商業區，地坪持分扎實，兼具頂級自住品質與長期抗通膨資產厚度。</p>
+            </div>
+          </div>
+          <div class="s04-row k k6">
+            <div class="s04-num">05</div>
+            <div>
+              <h3>獨立權狀坡平・月費 1,800 元</h3>
+              <p>老華廈極罕見配置獨立權狀坡道平面車位，管理費每月僅 1,800 元（含車位），長期持有極輕鬆。</p>
+            </div>
+          </div>
+        </div>
+        <div class="foot-note k k6">未登記頂樓增建不以登記坪數計價，依法於不動產說明書如實揭露。</div>
+      </section>
+
+      <!-- SCENE 05: LIFESTYLE & SCHOOLS + LIVE RADAR -->
+      <section class="scene theme-ivory" data-i="4" data-theme="ivory">
+        <div class="eyebrow k k1">04 ｜ 地段機能・交通・明星國際學區</div>
+        <h2 class="h-title k k2">天母東路正核心：<span class="ac">步行 5 分鐘</span>全能圈</h2>
+        <div class="live-canvas-box card k k3" style="height:286px;">
+          <canvas id="cv-radar"></canvas>
+        </div>
+        <div class="s05-grid k k4">
+          <div class="card s05-card">
+            <div class="tag">百貨與日常採買</div>
+            <h3>新光三越・大葉高島屋</h3>
+            <p>步行 3 至 5 分鐘即達百貨影城、異國餐飲、華琪市場與頂級超市。</p>
+          </div>
+          <div class="card s05-card b">
+            <div class="tag">雙萬坪綠帶</div>
+            <h3>天和公園・天母運動公園</h3>
+            <p>下樓即擁萬坪綠意與磺溪步道、天母古道，鬧中取靜質感絕佳。</p>
+          </div>
+          <div class="card s05-card b">
+            <div class="tag">明星與國際教育</div>
+            <h3>三玉國小・天母國中</h3>
+            <p>雙語口碑學區，鄰近台北美國學校與日僑學校國際聚落。</p>
+          </div>
+          <div class="card s05-card">
+            <div class="tag">幹道接駁與醫療</div>
+            <h3>榮總・振興・多線公車</h3>
+            <p>門前 646、685、紅 12 串聯芝山與石牌站，短車程直達國家級醫學中心。</p>
+          </div>
+        </div>
+        <div class="foot-note k k5">公立學區劃分依臺北市政府教育局最新年度公告為準。</div>
+      </section>
+
+      <!-- SCENE 06: MARKET DIAGNOSIS -->
+      <section class="scene theme-dark" data-i="5" data-theme="dark">
+        <div class="eyebrow k k1">05 ｜ 目前銷售現況判讀</div>
+        <h2 class="h-title k k2">為何看屋尚未轉成出價？<br><span class="br">客觀看懂買方比價邏輯</span></h2>
+        <div class="rule-gold k k2"></div>
+        <div class="s06-steps">
+          <div class="card-dark s06-box pine k k3">
+            <div class="s06-tag">01 ｜ 現行開價位於區間上緣</div>
+            <h3>四家同步 6,980 萬（扣車 98.62 萬/坪）</h3>
+            <p>本案曾自 7,500 萬調整 520 萬至現價，目前位於天母東路 40 年華廈單價區間上緣。留有談判空間的同時，也容易讓部分買方在線上先觀望。</p>
+          </div>
+          <div class="card-dark s06-box k k4">
+            <div class="s06-tag">02 ｜ 買方真實查價基準</div>
+            <h3>同時對照 75 至 81 萬實登與 6 千萬初頭競品</h3>
+            <p>網路買方查實登時，會直覺拿周邊同齡華廈 75 至 81 萬成交價，以及天母尊苑（6,280 萬）、忠誠福園（5,900 萬）等在售大實坪物件並排比價。</p>
+          </div>
+          <div class="card-dark s06-box pine k k5">
+            <div class="s06-tag">03 ｜ 實務破局策略</div>
+            <h3>對買方放大實坪優勢，對屋主如實呈現回饋</h3>
+            <p>透過空間圖與一鏡到底開箱影音，盡力向買方爭取頂樓花園與 64.69 坪實坪的溢價認同；同時每週如實回報出價水溫，協助您從容評估成交時機。</p>
+          </div>
+        </div>
+        <div class="foot-note k k6">策略原則：對外全力放大物件價值感，對內客觀反映市場真實成交力道。</div>
+      </section>
+
+      <!-- SCENE 07: COMMUNITY COMPS (0 RECORD) -->
+      <section class="scene theme-ivory" data-i="6" data-theme="ivory">
+        <div class="eyebrow k k1">06 ｜ 同社區實價登錄精準清點</div>
+        <h2 class="h-title k k2">28 戶釋出稀少，<span class="ac">近 5 年零正常成交</span></h2>
+        <div class="s07-hero k k3">
+          <div class="s07-zero" id="s07-zero">0 筆</div>
+          <div class="s07-hero-txt">
+            <h3>近 5 年正常住宅成交紀錄</h3>
+            <p>社區住戶惜售、近五年無正常住宅移轉；實務上買方除了參考 109 年頂樓 5,720 萬紀錄外，主要會直接對標天母東路近一年同齡華廈成交區間。</p>
+          </div>
+        </div>
+        <table class="comp-tbl k k4">
+          <thead>
+            <tr>
+              <th style="width:62px;">年月</th>
+              <th style="width:94px;">樓層標的</th>
+              <th style="width:74px;">坪數/總價</th>
+              <th>合規篩選判讀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>113/09</td>
+              <td>5F 住宅</td>
+              <td>約67.2坪<br>2,397 萬</td>
+              <td><span class="tag-excl">二親等特殊交易（排除）</span></td>
+            </tr>
+            <tr>
+              <td>112/07</td>
+              <td>B1 獨立車位</td>
+              <td>7.70 坪<br>230 萬</td>
+              <td><span class="tag-ref">純車位交易（佐證流通性）</span></td>
+            </tr>
+            <tr>
+              <td>111/05</td>
+              <td>B1 獨立車位</td>
+              <td>7.70 坪<br>278 萬</td>
+              <td><span class="tag-ref">純車位交易（坡平價值）</span></td>
+            </tr>
+            <tr>
+              <td>111/04</td>
+              <td>B1 獨立車位</td>
+              <td>7.70 坪<br>210 萬</td>
+              <td><span class="tag-ref">純車位獨立移轉實例</span></td>
+            </tr>
+            <tr>
+              <td>109/12</td>
+              <td>7F 頂樓住宅</td>
+              <td>74.93 坪<br>5,720 萬</td>
+              <td><span class="tag-gold">近 6 年早期頂樓（含車195萬）</span></td>
+            </tr>
+            <tr>
+              <td>109/06</td>
+              <td>6F 住宅</td>
+              <td>74.9 坪<br>4,805 萬</td>
+              <td><span class="tag-excl">特殊交易（主比較排除）</span></td>
+            </tr>
+            <tr>
+              <td>109/05</td>
+              <td>1F 店面</td>
+              <td>33.8 坪<br>5,300 萬</td>
+              <td><span class="tag-excl">1 樓商業型態（主比較排除）</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="s07-note-card k k5">
+          <div><strong>社區清點判讀：</strong>本社區 28 戶極為惜售，扣掉二親等與 6F 特殊交易後，最近一筆正常頂樓住宅為 109/12 之 5,720 萬；買方查價時會主要對標天母東路近 1 年同齡華廈行情。</div>
+        </div>
+        <div class="foot-note k k6">
+          嚴守主比較排除規則（二親等、特殊交易、1 樓商業）；[正式遞交前須依內政部實價登錄官網截圖核對]。
+        </div>
+      </section>
+
+      <!-- SCENE 08: NEARBY COMPS CHART (STRICT SAME-TIER / SAME-AGE PEERS) -->
+      <section class="scene theme-ivory" data-i="7" data-theme="ivory">
+        <div class="eyebrow k k1">07 ｜ 周邊同齡華廈近 1 年實登分層</div>
+        <h2 class="h-title k k2">同級華廈多落 <span class="ac">75～81 萬</span>，<br>頂樓指標達 <span class="ac">93 萬</span></h2>
+        <div class="live-canvas-box card k k3" style="height:396px;padding:6px;">
+          <canvas id="cv-comps"></canvas>
+        </div>
+        <div class="s08-summary k k4">
+          <div><strong>同級距實登篩選（華廈比華廈・屋齡相近・同生活圈）</strong>：主比較表僅納入天母東路、天玉街屋齡相近華廈，主力成交帶落於 <strong>75 至 81 萬/坪</strong>，天玉街頂樓達 93.19 萬/坪；本案現行開價 <strong>98.62 萬/坪</strong>處區間高標，實務依賴實坪與頂樓條件爭取溢價。</div>
+          <div class="s08-cross-note">跨屋齡背景參考：鄰近 2 年內新案（105.33 萬/坪）與較新大樓（103.05 萬/坪）因屋齡及級別不同，不列入本表主比較。</div>
+        </div>
+        <div class="foot-note k k5">
+          口徑揭露：僅明確揭露車價與車坪者標「扣車」；115/02 天玉街 7F 與 115/01 天母東路 5F 採公開平台表列扣車單價（原車坪未揭露）；含車未拆如實標註。[正式遞交前須依內政部官網核對]
+        </div>
+      </section>
+
+      <!-- SCENE 09: INTERACTIVE 6-COMPETITOR SCATTER PLOT -->
+      <section class="scene theme-ivory" data-i="8" data-theme="ivory">
+        <div class="eyebrow k k1">08 ｜ 屋主的真實對手（同預算 6 大在售競品）</div>
+        <h2 class="h-title k k2">同樣 6～7 千萬，<span class="ac">合法實坪</span>全面領先</h2>
+        <div class="live-canvas-box card k k3" style="height:348px;">
+          <canvas id="cv-scatter"></canvas>
+        </div>
+        <div class="s09-chips k k4" id="comp-chips">
+          <button class="comp-chip active" data-c="0">遠雄天母</button>
+          <button class="comp-chip" data-c="1">全陽豐會</button>
+          <button class="comp-chip" data-c="2">天母真園</button>
+          <button class="comp-chip" data-c="3">至誠花園</button>
+          <button class="comp-chip" data-c="4">天母尊苑</button>
+          <button class="comp-chip" data-c="5">忠誠福園</button>
+        </div>
+        <div class="s09-detail k k5" id="comp-detail">
+          <h4 id="cd-title">遠雄天母（芝玉路一段｜18 年・4 樓）</h4>
+          <div class="meta" id="cd-meta">建坪 71.71 坪 ｜ 主＋陽約 43.5 坪 ｜ 坡平 ｜ 開價 6,880 萬</div>
+          <p id="cd-desc">對手優勢：大基地公設齊全。<b>本案勝出：同價位卻為低樓層，合法實坪少天母雅廬逾 21 坪，且無 25 米景觀與頂樓花園。</b></p>
+        </div>
+        <div class="foot-note k k6">資料來源：2026 年 11 月公開在售物件；點擊上方社區可切換實坪與總價精準勝出對比。</div>
+      </section>
+
+      <!-- SCENE 10: INTERACTIVE TAX & NET PROCEEDS CALCULATOR -->
+      <section class="scene theme-pine" data-i="9" data-theme="pine">
+        <div class="eyebrow k k1">09 ｜ 稅費結構 × 賣方實拿試算</div>
+        <h2 class="h-title k k2">先把稅費算清楚，掌握<br><span class="br">最後實際落袋</span>的金額</h2>
+
+        <div class="s10-presets k k2" id="tier-btns">
+          <button class="tier-btn" data-p="5863">
+            <div class="tl">試算情境 A</div>
+            <div class="tv">5,863 萬</div>
+            <div class="tu">扣車 82 萬/坪</div>
+          </button>
+          <button class="tier-btn active" data-p="6266">
+            <div class="tl">試算情境 B</div>
+            <div class="tv">6,266 萬</div>
+            <div class="tu">扣車 88 萬/坪</div>
+          </button>
+          <button class="tier-btn" data-p="6980">
+            <div class="tl">現行開價</div>
+            <div class="tv">6,980 萬</div>
+            <div class="tu">扣車 98.62 萬</div>
+          </button>
+        </div>
+
+        <div class="s10-calc k k3">
+          <div class="s10-slider-head">
+            <div class="s10-price-big" id="calc-price">6,266 萬</div>
+            <div class="s10-unit" id="calc-unit">換算扣車 88.00 萬/坪</div>
+          </div>
+          <input type="range" class="s10-range" id="price-slider" min="5500" max="6980" step="10" value="6266">
+          <div class="s10-readouts">
+            <div class="s10-ro">
+              <div class="k">賣方服務費上限（4%・成交才收）</div>
+              <div class="v" id="calc-fee">250.6 萬</div>
+            </div>
+            <div class="s10-ro">
+              <div class="k">扣除服務費後預估金額</div>
+              <div class="v hi" id="calc-after">6,015.4 萬</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s10-tax-tabs k k4" id="tax-tabs">
+          <button class="tax-tab-btn active" data-t="new">105/1/1 後・房地合一新制</button>
+          <button class="tax-tab-btn" data-t="old">105/1/1 前・舊制財交所得</button>
+        </div>
+
+        <div class="s10-tax-card k k4">
+          <div class="tax-panel active" id="tax-panel-new">
+            <div style="margin-bottom:4px;"><strong>房地合一稅 2.0（105/1/1 含以後取得・依持有期間）</strong></div>
+            <div>・持有 2 年內 <b>45%</b>｜2–5 年 <b>35%</b>｜5–10 年 <b>20%</b>｜10 年以上 <b>15%</b></div>
+            <div>・課稅淨利可減：原始買價、單據費用（無單據按成交價 <b>3% 上限 30 萬</b>）及土地漲價總數額。</div>
+            <div>・設籍自住滿 <b>6 年</b>享 <b>400 萬免稅額</b>（超額 <b>10%</b>）；另有 2 年內重購退稅。</div>
+          </div>
+          <div class="tax-panel" id="tax-panel-old">
+            <div style="margin-bottom:4px;"><strong>舊制財產交易所得（104/12/31 含以前取得・僅房屋計稅）</strong></div>
+            <div>・土地交易免所得稅；有原始合約採核實計算（獲利 × 房屋現值占房地現值比）。</div>
+            <div>・<b>北市總價 ≥ 6,000 萬且無法舉證成本</b>：依財政部標準按 <b>房屋收入 × 20%</b> 認列所得，併入綜所稅（5%–40%）。</div>
+          </div>
+          <div class="tax-common">
+            <b>土增稅＆規費</b>：土增稅一般 <b>20%–40%</b>（可評估自用 <b>10%</b> 一生一次／一屋）；塗銷代書與履保另計；買方負擔契稅（房屋現值 × 6%）。
+          </div>
+        </div>
+
+        <div class="foot-note k k5">
+          實際落袋 ＝ 成交價 － 服務費(上限4%) － 房地合一／財交所得稅 － 土增稅 － 餘款塗銷與規費。<br>
+          <strong>[待補：屋主原始取得年月與買價憑證，補齊後由特約代書精算]</strong> 實際應納稅額以國稅局／稅捐處核定為準（非價格承諾）。
+        </div>
+      </section>
+
+      <!-- SCENE 11: INTERACTIVE 7F / ROOFTOP ARCHITECTURAL FLOORPLAN -->
+      <section class="scene theme-ivory" data-i="10" data-theme="ivory">
+        <div class="eyebrow k k1">10 ｜ 設計背景視角・立體空間策展</div>
+        <h2 class="h-title k k2">把 <span class="ac">64.69 坪實坪</span>與<br>空中花園立體畫出來</h2>
+        <div class="s11-tabs k k2" id="floor-tabs">
+          <button class="floor-btn active" data-f="0">7F 合法主空間（64.69 坪）</button>
+          <button class="floor-btn" data-f="1">頂樓獨立內梯 × 空中花園</button>
+        </div>
+        <div class="live-canvas-box card k k3" style="height:312px;">
+          <canvas id="cv-plan"></canvas>
+        </div>
+        <div class="s11-legal k k4">
+          空間規劃示意（非現況、非比例），委託後進場精準丈量；未登記增建不以登記坪數計價，依法如實揭露。
+        </div>
+        <div class="s11-scenarios k k5">
+          <div class="card s11-sc">
+            <h4>提案一｜一碗湯三代宅</h4>
+            <p>獨立內梯銜接樓上 1 房 1 廳 1 衛，長輩與子女作息獨立，照護兼顧隱私。</p>
+          </div>
+          <div class="card s11-sc b">
+            <h4>提案二｜天母空中會所</h4>
+            <p>規劃景觀茶室或書房外接露天花園，同步彙整防水與輕量隔熱檢核建議。</p>
+          </div>
+        </div>
+        <div class="foot-note k k6">實際面積與尺寸依地政登記及正式委託後現場丈量結果為準。</div>
+      </section>
+
+      <!-- SCENE 12: BUYER PERSONAS + MARKETING + 5-STEP VIEWING -->
+      <section class="scene theme-ivory" data-i="11" data-theme="ivory">
+        <div class="eyebrow k k1">11 ｜ 精準客群 × 差異化行銷與守價帶看</div>
+        <h2 class="h-title k k2">賣給對的人，用<span class="ac">影音與數據</span>精篩出價</h2>
+        <div class="s12-buyers k k2">
+          <div class="s12-b">
+            <h4>01｜三代同堂質感換屋</h4>
+            <p>7F 主空間＋內梯頂樓套房，兼顧團聚與隱私。</p>
+          </div>
+          <div class="s12-b g">
+            <h4>02｜榮總振興醫師企業主</h4>
+            <p>精裝免半年監工＋獨立坡平，即刻入住最省心。</p>
+          </div>
+          <div class="s12-b g">
+            <h4>03｜美日僑國際學校家長</h4>
+            <p>28 戶單純鄰里＋三玉天母學區，大書房零暗房。</p>
+          </div>
+          <div class="s12-b">
+            <h4>04｜品味園藝退休族</h4>
+            <p>電梯直達商圈＋私密空中花園，完勝無電梯透天。</p>
+          </div>
+        </div>
+
+        <div class="s12-mkt">
+          <div class="s12-m k k3">
+            <h4>武器 01 ｜ 親自掌鏡一鏡到底開箱影音</h4>
+            <p>跳脫呆板平面照，動態呈現 25 米棟距採光與空中花園光影；所有影片上架前經屋主審核，精確門牌絕對保密。</p>
+          </div>
+          <div class="s12-m k k4">
+            <h4>武器 02 ｜ PTT 售屋版前版主深度寫作</h4>
+            <p>曾親手撰寫 PTT home-sale 版刊登規則，深諳網路實力買方查實登與算公設比的邏輯，用透明數據建立信任。</p>
+          </div>
+          <div class="s12-m k k5">
+            <h4>武器 03 ｜ 五步驟尊榮篩客與數據守價</h4>
+            <p>看前預算精篩（拒觀光客）→ 策展動線帶看 → 設計工班陪同複看解惑 → 實登書面斡旋守價 → 銀行履保安全交屋。</p>
+          </div>
+        </div>
+        <div class="foot-note k k6">全程嚴守屋主隱私與居住安寧，僅經實名與預算核對後安排約看。</div>
+      </section>
+
+      <!-- SCENE 13: AGENT PROFILE + 150B COMPANY + 5 PROMISES -->
+      <section class="scene theme-dark" data-i="12" data-theme="dark">
+        <div class="eyebrow k k1">12 ｜ 專案經理優勢・圓璽百億後盾・四大承諾</div>
+        <div class="s13-top k k2">
+          <img class="s13-photo" src="data:image/jpeg;base64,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" alt="專案經理 簡琛祐">
+          <div class="s13-id">
+            <h3>簡琛祐</h3>
+            <div class="role">圓璽不動產｜中信房屋天母忠誠加盟店・專案經理</div>
+            <div class="s13-badges">
+              <span class="s13-badge">高總價大實坪專責</span>
+              <span class="s13-badge">設計公司空間背景</span>
+              <span class="s13-badge">親拍開箱影音</span>
+              <span class="s13-badge">PTT 售屋版前版主</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s13-co k k3">
+          <div class="s13-co-box">
+            <div class="v">150 億</div>
+            <div class="l">圓璽不動產｜去年團隊總銷・天母深耕聯賣</div>
+          </div>
+          <div class="s13-co-box">
+            <div class="v">2.3 億</div>
+            <div class="l">圓璽不動產｜去年營業額・忠誠 5,000 萬＋買方池</div>
+          </div>
+        </div>
+
+        <div class="s13-track k k3">
+          <div class="s13-tcard">
+            <div class="tt">天母高總價委託實務</div>
+            <p>專精天母東路、天玉街大實坪華廈與換屋景觀宅，擅以空間重塑與稅費試算縮短買賣認知落差。</p>
+          </div>
+          <div class="s13-tcard q">
+            <div class="tt">服務屋主真實評價</div>
+            <p>「簡經理先將稅費與實拿算清楚，帶看嚴篩預算且保密不擾鄰，家人決定放心委託。」｜天母屋主回饋</p>
+          </div>
+        </div>
+
+        <div class="s13-promises k k4">
+          <div class="s13-pr"><b>承諾 01</b><span>0 元前置成本一般委託，不干擾現有四家仲介合作。</span></div>
+          <div class="s13-pr"><b>承諾 02</b><span>嚴格隱匿屋主個資與精確門牌，精篩實力買方才約看。</span></div>
+          <div class="s13-pr"><b>承諾 03</b><span>每週書面透明回報線上流量、詢問回饋與競品動態。</span></div>
+          <div class="s13-pr"><b>承諾 04</b><span>特約資深代書＋銀行履約保證專戶，誠實揭露零爭議。</span></div>
+        </div>
+        <div class="foot-note co-foot k k5">
+          <div class="co-foot-grid">
+            <span class="lbl">公司名稱</span><span>圓璽不動產股份有限公司（中信房屋天母忠誠加盟店）</span>
+            <span class="lbl">公司地址</span><span>台北市士林區忠誠路二段114-1號　｜　公司電話：02-2875-6777</span>
+            <span class="lbl">證照揭露</span><span>經紀人 廖宜慈 (96)北縣字第001406號　｜　營業員 簡琛祐 (113)登字第460109號</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 14: 60-DAY SPRINT + DIRECT LINE CTA -->
+      <section class="scene theme-dark" data-i="13" data-theme="dark">
+        <div class="eyebrow k k1">13 ｜ 60 日高速銷售計畫＆直接聯繫</div>
+        <h2 class="h-title k k2" style="font-size:25px;">簽約 <span class="br">72 小時</span>即刻啟動百億聯賣</h2>
+
+        <div class="s14-tl k k3">
+          <div class="s14-step">
+            <div class="st">第 1～3 天｜黃金 72 小時</div>
+            <div class="sd">當日建檔進入中信 × 圓璽 150 億聯賣庫推播；同步進場丈量與拍攝開箱影音。</div>
+          </div>
+          <div class="s14-step">
+            <div class="st">第 4～7 天｜首週達陣開賣</div>
+            <div class="sd">完成空間圖、剪輯與買方 QA，經屋主確認後 PTT 與全網上架，首週即精準帶看。</div>
+          </div>
+          <div class="s14-step">
+            <div class="st">第 2～3 週｜精篩帶看週報</div>
+            <div class="sd">專場接待 7,000 萬級距自住買方，每週呈交書面流量與看屋回饋。</div>
+          </div>
+          <div class="s14-step">
+            <div class="st">第 4～5 週｜設計陪同複看</div>
+            <div class="sd">安排合作設計或工班陪同複看，現場化解裝修預算與頂樓防水疑慮。</div>
+          </div>
+          <div class="s14-step">
+            <div class="st">第 6～7 週｜集中收斡評估</div>
+            <div class="sd">彙整真實書面斡旋與市場回饋，搭配實拿試算表協助您做出最省心的成交決策。</div>
+          </div>
+          <div class="s14-step">
+            <div class="st">第 8 週（第 60 日）｜履保成交</div>
+            <div class="sd">提出 60 日完整銷售總檢討，推進特約代書與銀行履保安全交屋。</div>
+          </div>
+        </div>
+
+        <div class="s14-contact k k4">
+          <div class="s14-qr-wrap">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAAAEv0lEQVR42u3dMZLUMBAF0L8Ut9iIgPsfiICIc3gPQIBL1d2SzXsxM+uZ+aWym1br47quwFt88xUg0CDQINAg0Ag0CDQINAg0CDQCDQINAg0CDQKNQINAw37f1172+ePn9kv/8/vXP6/q739z57PceefWyy584dq3dObva4XGLQcINAg0CDQINFG2y1SdJXVVwqry083yX1XVbPmbHC63bf99rdC45QCBBoEGgYZMVTmqnl6Xn6bXmpOWP8idIkNr2eHOm2+/gMlqiRUatxwg0CDQINBEleMthjdcVRUQbj71n7AtygoNAg0CDQKNQENUOUbcqWCsNRIs71gZ3o/T2iZhhQaBBoEGgUagIf9xlWP4obtqdOzyZfdN+E1nCaXw81qhQaBBoBFoEGjIK6oc27dUVNU0hnskloedDh8I9IgtM1Zo3HKAQINAg0Aj0PAOH9d15b1bsDI7vbd131TfSeZWaBBoEGgQaAQaosqRsw5C3t7QM7y9KoNDh1s7vW7+OSs0bjlAoEGgQaAhDVWO5afgzB6r03dJmZ2Ps73O0z2zxgoNAo1Ag0CDQENO6uWoegoebpworIQMz7Wp2o3SOulmeCyvFRq3HCDQINAg0MQ43alejsKn4Kq3au3uGK5pbO9m2T6b2AqNWw4QaBBoEGiilyNHn8I7vINjuarTOoVj++6btQsY3sNihcYtBwg0CDQINFHlyMPKDmd2OxzYXDG8aahwi5DpoyDQCDQINAg0CDRRtktPc1JrK1La+mBaO4paP29h69XknzNoBgQagQaBBoGG7Bs0M9yaM7yNZ7l75s5naT0quOqLKuwPs0KDQINAI9Ag0JBXjNNtnfMyOcXm5jtPFiKGG2xaD4WyBQsEGoEGgQaBhhy2Y2X42Xlyem/hqUXbz2beXngpLJpZoXHLAQINAg0CDdl3NPLwdNfhoRCtx0X37UY5cJ6vFRoEGoEGgQaBhhx2aFDfBMva82n2Pr8Pd25sn8vh0CAQaAQaBBoEGgQasnecbopKVMu9UNsP0SmsiK29sLC0t/bCwkKtFRq3HCDQINAg0JCpKsedp9fC0sTwZqrC439yWHdU66QbW7BAoEGgEWgQaMgDt2BV/a/9Cfu79s6CKdySlNnBx9tHz1ihccsBAg0CDQJN9HLse3ot3OVRuB0mzzy9+BH0coBAI9Ag0CDQkFfsWBnuImgdnbF2/E/hpNrWxpjsrnQZpwsCjUCDQINAQ0Z2rJypbzzmcztVDjwiSJUDBBqBBoEGgYa84mjk7U0ChdslHlp2KDyruOogZHM5QKARaBBoEGgQaMjeo5HTWY2qqqPdrCsNH4082Xr1iOKmFRq3HCDQINAg0JDBcbpVD+aFT/RV/TSFF7D9QOXWP7f8o9iCBQKNQINAg0BDTqpy5Jln2BTWNFr3ia0VTJYv29HI4JYDBBoEGoGGqHLknafw5rxhwYU1japy0PK/0csBAo1Ag0CDQEP2jdMdnssxWcEY3kJSeIxQ4fHJw4ckWaFBoBFoEGgQaMi+Xo4TThKaHBXSd2TO9rLD8k9ZNZnECg0CjUCDQINAg0ATzUm+BazQINAg0CDQCDQINAg0CDQINAINAg0CDQINAo1Ag0CDQEOdL0Aq9TEHUsuxAAAAAElFTkSuQmCC" alt="簡琛祐 LINE QR Code">
+          </div>
+          <div class="s14-info">
+            <h4>專案經理 簡琛祐</h4>
+            <div class="lic">
+              <span class="lbl">公司名稱</span><span>圓璽不動產股份有限公司（中信房屋天母忠誠加盟店）</span>
+              <span class="lbl">公司地址</span><span>台北市士林區忠誠路二段114-1號</span>
+              <span class="lbl">公司電話</span><span>02-2875-6777</span>
+              <span class="lbl">經紀人</span><span>廖宜慈 (96)北縣字第001406號</span>
+              <span class="lbl">營業員</span><span>簡琛祐 (113)登字第460109號</span>
+            </div>
+            <div class="s14-actions">
+              <a class="cta-line" href="https://line.me/ti/p/G1rRvflCQE" target="_blank" rel="noopener">一鍵加 LINE 討論</a>
+              <a class="cta-tel" href="tel:0916601973">0916-601-973</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation + Strict Bottom-Right Page Counter -->
+    <footer class="hud-bottom">
+      <div class="hud-nav-mini">
+        <button class="mini-arrow" id="btn-prev" title="上一幕">‹</button>
+        <button class="mini-arrow" id="btn-next" title="下一幕">›</button>
+        <span class="hud-hint">上下滑動或點擊換幕</span>
+      </div>
+      <div class="hud-page" id="btn-index" title="開啟 14 幕目錄">
+        <span id="pg-curr">01</span> <span class="tot">/ 14</span>
+      </div>
+    </footer>
+
+    <!-- 14-Scene Quick Index Drawer -->
+    <div id="index-drawer">
+      <div class="idx-top">
+        <h3>天母雅廬｜14 幕提案總覽</h3>
+        <button class="hud-btn" id="btn-close-idx">關閉 ✕</button>
+      </div>
+      <div class="idx-list" id="idx-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     1. QUIET-LUXURY WEB AUDIO SYNTHESIZER (UNLOCKS ON 1ST TAP)
+     ========================================================= */
+  class QuietLuxuryAudio {
+    constructor() {
+      this.ctx = null;
+      this.master = null;
+      this.reverb = null;
+      this.padGain = null;
+      this.padOscs = [];
+      this.unlocked = false;
+      this.muted = false;
+      // Soft Steinway-inspired warm open voicings (D maj9 / G maj9 / E min9)
+      this.voicings = [
+        [146.83, 220.00, 277.18, 369.99],
+        [196.00, 293.66, 369.99, 493.88],
+        [164.81, 246.94, 329.63, 440.00]
+      ];
+      this.notes = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25];
+    }
+
+    unlock() {
+      if (this.unlocked) {
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        return;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.unlocked = true;
+
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -18;
+      this.master = this.ctx.createGain();
+      this.master.gain.setValueAtTime(0.001, this.ctx.currentTime);
+      this.master.gain.exponentialRampToValueAtTime(0.65, this.ctx.currentTime + 0.9);
+
+      // Warm boutique hotel timber hall reverb (2.0s)
+      this.reverb = this.ctx.createConvolver();
+      const sr = this.ctx.sampleRate;
+      const len = Math.floor(sr * 2.0);
+      const buf = this.ctx.createBuffer(2, len, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          lp = lp * 0.80 + (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.0) * 0.20;
+          d[i] = lp;
+        }
+      }
+      this.reverb.buffer = buf;
+      const rg = this.ctx.createGain();
+      rg.gain.value = 0.34;
+
+      this.master.connect(comp);
+      this.reverb.connect(rg);
+      rg.connect(comp);
+      comp.connect(this.ctx.destination);
+
+      // Subtle warm low-passed pad
+      this.padGain = this.ctx.createGain();
+      this.padGain.gain.value = 0.038;
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 440;
+      this.padGain.connect(lp); lp.connect(this.master); lp.connect(this.reverb);
+
+      this.padOscs = this.voicings[0].map((f, i) => {
+        const o = this.ctx.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = f * 0.5;
+        o.detune.value = i % 2 === 0 ? -2.5 : 2.5;
+        const g = this.ctx.createGain();
+        g.gain.value = i < 2 ? 0.35 : 0.18;
+        o.connect(g); g.connect(this.padGain);
+        o.start();
+        return o;
+      });
+      this._syncBtn();
+    }
+
+    playCut(idx, dir) {
+      if (!this.unlocked || this.muted || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const v = this.voicings[idx % this.voicings.length];
+      this.padOscs.forEach((o, i) => o.frequency.setTargetAtTime(v[i] * 0.5, now, 0.7));
+
+      // Whisper-soft parchment page glide
+      const dur = 0.22;
+      const buf = this.ctx.createBuffer(1, Math.floor(this.ctx.sampleRate * dur), this.ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / d.length) * Math.PI) * 0.10;
+      const s = this.ctx.createBufferSource(); s.buffer = buf;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.Q.value = 1.6;
+      bp.frequency.setValueAtTime(dir > 0 ? 520 : 1100, now);
+      bp.frequency.exponentialRampToValueAtTime(dir > 0 ? 1150 : 480, now + dur);
+      const g = this.ctx.createGain(); g.gain.value = 0.18;
+      s.connect(bp); bp.connect(g); g.connect(this.master); g.connect(this.reverb);
+      s.start(now);
+
+      // Soft warm felt-piano harmonic chime
+      const n1 = this.notes[idx % this.notes.length];
+      const n2 = this.notes[(idx + (dir > 0 ? 2 : 5)) % this.notes.length];
+      this.chime(n1, 0.055, 0.95, 0.01);
+      this.chime(n2, 0.04, 1.2, 0.08);
+      if (idx === 13) {
+        [293.66, 369.99, 440.00, 587.33].forEach((f, i) => this.chime(f, 0.045, 2.2, 0.14 + i * 0.1));
+      }
+    }
+
+    chime(freq, vol, decay, delay = 0) {
+      if (!this.unlocked || this.muted || !this.ctx) return;
+      const t0 = this.ctx.currentTime + delay;
+      const o = this.ctx.createOscillator();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq, t0);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + decay);
+      o.connect(g); g.connect(this.master); g.connect(this.reverb);
+      o.start(t0); o.stop(t0 + decay + 0.04);
+    }
+
+    toggleMute() {
+      if (!this.unlocked) { this.unlock(); return; }
+      this.muted = !this.muted;
+      this.master.gain.setTargetAtTime(this.muted ? 0.0001 : 0.65, this.ctx.currentTime, 0.1);
+      this._syncBtn();
+    }
+
+    _syncBtn() {
+      const btn = document.getElementById('btn-audio');
+      const live = this.unlocked && !this.muted;
+      btn.classList.toggle('on', live);
+      btn.textContent = !this.unlocked ? '♪ 聲景' : this.muted ? '✕ 靜音' : '♪ 聲景中';
+    }
+  }
+  const sfx = new QuietLuxuryAudio();
+
+  /* =========================================================
+     2. 9:16 RESPONSIVE PRECISION STAGE SCALING
+     ========================================================= */
+  const stage = document.getElementById('stage');
+  const viewport = document.getElementById('viewport');
+  function fitStage() {
+    const w = viewport.clientWidth || window.innerWidth;
+    const h = viewport.clientHeight || window.innerHeight;
+    const sc = Math.min(w / 540, h / 960);
+    stage.style.transform = `translate(-50%, -50%) scale(${sc})`;
+  }
+  fitStage();
+  requestAnimationFrame(fitStage);
+  window.addEventListener('resize', fitStage);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitStage).observe(viewport);
+
+  function prepCanvas(id, w, h) {
+    const cv = document.getElementById(id);
+    if (!cv) return null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { cv, ctx: c, w, h };
+  }
+
+  const bgCv = prepCanvas('bg-canvas', 540, 960);
+  const fxCv = prepCanvas('fx-canvas', 540, 960);
+  const cArea = prepCanvas('cv-area', 468, 220);
+  const cRadar = prepCanvas('cv-radar', 480, 286);
+  const cComps = prepCanvas('cv-comps', 472, 384);
+  const cScatter = prepCanvas('cv-scatter', 480, 348);
+  const cPlan = prepCanvas('cv-plan', 480, 310);
+
+  /* =========================================================
+     3. AMBIENT ARCHITECTURAL BACKGROUND & MATCH-CUT BRIDGE
+     ========================================================= */
+  const dust = Array.from({ length: 34 }, () => ({
+    x: Math.random() * 540,
+    y: Math.random() * 960,
+    r: 1.0 + Math.random() * 2.0,
+    vy: -8 - Math.random() * 14,
+    ph: Math.random() * 6.28
+  }));
+
+  function renderAmbient(t, dt, theme) {
+    const { ctx, w, h } = bgCv;
+    ctx.clearRect(0, 0, w, h);
+
+    if (theme === 'dark') {
+      const g = ctx.createRadialGradient(w * 0.78, h * 0.18, 20, w * 0.5, h * 0.5, 760);
+      g.addColorStop(0, '#273136');
+      g.addColorStop(0.5, '#1A2024');
+      g.addColorStop(1, '#12171A');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Architectural bronze contour lines drifting softly in background
+      ctx.strokeStyle = 'rgba(166, 137, 91, 0.10)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 9; i++) {
+        ctx.beginPath();
+        const y0 = 120 + i * 95;
+        for (let x = 0; x <= w; x += 24) {
+          const y = y0 + Math.sin(x * 0.008 + t * 0.35 + i * 0.6) * 22;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    } else if (theme === 'pine') {
+      const g = ctx.createRadialGradient(w * 0.25, h * 0.2, 20, w * 0.5, h * 0.55, 780);
+      g.addColorStop(0, '#375347');
+      g.addColorStop(0.55, '#2C4238');
+      g.addColorStop(1, '#1E2F28');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle architectural grid
+      ctx.strokeStyle = 'rgba(212, 186, 139, 0.06)';
+      ctx.lineWidth = 1;
+      for (let x = 30; x < w; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    } else {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#F8F6F2');
+      g.addColorStop(1, '#F0ECE4');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Whisper-thin architectural vertical blueprint margin rules
+      ctx.strokeStyle = 'rgba(166, 137, 91, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(16, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(w - 16, 0); ctx.lineTo(w - 16, h); ctx.stroke();
+    }
+
+    // Floating warm bronze light motes on dark & pine stages
+    if (theme !== 'ivory') {
+      for (const m of dust) {
+        m.y += m.vy * dt;
+        m.x += Math.sin(t * 0.6 + m.ph) * 6 * dt;
+        if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+        const a = 0.15 + 0.25 * (0.5 + 0.5 * Math.sin(t * 1.4 + m.ph));
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 186, 139, ${a})`;
+        ctx.fill();
+      }
+    }
+  }
+
+  // ---- BESPOKE VERTICAL MATCH-CUT TRANSITION LAYER (#fx-canvas) ----
+  const cutNames = {
+    '0->1': '轉場 · 古銅金幕上掀',
+    '1->2': '匹配剪輯 · 面積結構延展',
+    '2->3': '匹配剪輯 · 實坪松林展幕',
+    '3->4': '匹配剪輯 · 地段雷達綻放',
+    '4->5': '匹配剪輯 · 光圈聚焦診斷',
+    '5->6': '匹配剪輯 · 零釋出波紋溶切',
+    '6->7': '匹配剪輯 · 實登長條推移',
+    '7->8': '匹配剪輯 · 單價化散點座標',
+    '8->9': '匹配剪輯 · 稅費實拿試算展開',
+    '9->10': '匹配剪輯 · 建築圖紙直上展卷',
+    '10->11': '匹配剪輯 · 光線折射策展矩陣',
+    '11->12': '匹配剪輯 · 畫廊炭墨拉幕',
+    '12->13': '匹配剪輯 · 黃金 72 小時軸貫穿'
+  };
+
+  const tr = { active: false, from: 0, to: 0, elapsed: 0, dur: 0.78, swapped: false };
+  function easeIO(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+
+  function renderMatchCutFX(from, to, rawP) {
+    const { ctx, w, h } = fxCv;
+    ctx.clearRect(0, 0, w, h);
+    const p = clamp01(rawP);
+    const e = easeIO(p);
+    const bell = Math.sin(p * Math.PI);
+    const key = `${from}->${to}`;
+
+    // 1. Curtain Wipe Up (0->1, 11->12): Crisp architectural dark/ivory veil + bronze hairline edge
+    if (key === '0->1' || key === '11->12') {
+      const yEdge = h * (1 - e);
+      ctx.fillStyle = key === '0->1' ? 'rgba(26, 32, 36, 0.92)' : 'rgba(246, 244, 240, 0.92)';
+      ctx.fillRect(0, 0, w, Math.max(0, yEdge));
+      ctx.strokeStyle = `rgba(212, 186, 139, ${bell * 0.95})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, yEdge); ctx.lineTo(w, yEdge); ctx.stroke();
+      return;
+    }
+
+    // 2. Concentric Radar / Iris Bloom (3->4, 4->5, 8->9): Expanding bronze/pine architectural ring
+    if (key === '3->4' || key === '4->5' || key === '8->9') {
+      const cx = w * 0.5, cy = h * 0.42;
+      const r = e * 640;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(166, 137, 91, ${bell * 0.85})`;
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.72, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(44, 66, 56, ${bell * 0.5})`;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      return;
+    }
+
+    // 3. Data Bars / Scatter / Elevator Morph Lines (1->2, 6->7, 7->8, 9->10, 12->13)
+    if (key === '7->8') {
+      // Horizontal bars collapsing into glowing scatter coordinate points!
+      for (let i = 0; i < 6; i++) {
+        const sx = 60 + e * (120 + i * 54);
+        const sy = 220 + i * 52 - e * (35 + (i % 3) * 32);
+        ctx.beginPath();
+        ctx.arc(sx, sy, 4 + bell * 4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(166, 137, 91, ${bell * 0.9})`;
+        ctx.fill();
+      }
+      return;
+    }
+    if (key === '12->13') {
+      // Golden vertical 72-hour timeline spine shooting down left edge
+      const len = e * 760;
+      ctx.strokeStyle = `rgba(212, 186, 139, ${bell * 0.95})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(36, 120); ctx.lineTo(36, 120 + len); ctx.stroke();
+      return;
+    }
+
+    // Default Quiet-Luxury Bronze Horizon Glide Sweep
+    const ySweep = to > from ? h * (1 - e) : h * e;
+    const grad = ctx.createLinearGradient(0, ySweep - 75, 0, ySweep + 75);
+    grad.addColorStop(0, 'rgba(166, 137, 91, 0)');
+    grad.addColorStop(0.5, `rgba(166, 137, 91, ${bell * 0.24})`);
+    grad.addColorStop(1, 'rgba(166, 137, 91, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, ySweep - 75, w, 150);
+    ctx.strokeStyle = `rgba(212, 186, 139, ${bell * 0.72})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(30, ySweep); ctx.lineTo(w - 30, ySweep); ctx.stroke();
+  }
+
+  /* =========================================================
+     4. PER-SCENE LIVE ANIMATED DATA VISUALIZATIONS (CANVAS)
+     ========================================================= */
+  let sceneTime = 0;
+
+  // ---- SCENE 03 CANVAS: 74.93 Ping Area Breakdown vs 35% New Build ----
+  function drawAreaChart() {
+    if (!cArea) return;
+    const { ctx, w, h } = cArea;
+    ctx.clearRect(0, 0, w, h);
+    const prog = easeIO(clamp01(sceneTime / 0.85));
+
+    // Top Header
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#2C4238';
+    ctx.font = '700 13px "Noto Sans TC", sans-serif';
+    ctx.fillText('天母雅廬（74.93 坪｜扣車公設僅 3.8%）', 14, 24);
+
+    // Stacked Proportional Bar (Total = 74.93)
+    const bx = 14, by = 36, bw = w - 28, bh = 38;
+    const segs = [
+      { v: 54.54, col: '#2C4238', lbl: '主建 54.54' },
+      { v: 10.15, col: '#A6895B', lbl: '陽台 10.15' },
+      { v: 2.54,  col: '#9AA3A8', lbl: '' },
+      { v: 7.70,  col: '#1A2024', lbl: '車 7.7' }
+    ];
+    let cx = bx;
+    segs.forEach((s) => {
+      const sw = (s.v / 74.93) * bw * prog;
+      ctx.fillStyle = s.col;
+      ctx.fillRect(cx, by, sw, bh);
+      if (s.lbl && sw > 42) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '600 11px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(s.lbl, cx + sw / 2, by + 23);
+      }
+      cx += sw;
+    });
+
+    // Legend row
+    const legends = [
+      ['#2C4238', '主建物 54.54 坪'],
+      ['#A6895B', '陽台 10.15 坪'],
+      ['#9AA3A8', '公設 2.54 坪'],
+      ['#1A2024', '坡平 7.70 坪']
+    ];
+    let lx = 14;
+    legends.forEach(([col, txt]) => {
+      ctx.fillStyle = col;
+      ctx.fillRect(lx, 86, 8, 8);
+      ctx.fillStyle = '#5C646B';
+      ctx.font = '500 10.5px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(txt, lx + 12, 94);
+      lx += 113;
+    });
+
+    // Divider
+    ctx.strokeStyle = '#E5DFD5';
+    ctx.beginPath(); ctx.moveTo(14, 114); ctx.lineTo(w - 14, 114); ctx.stroke();
+
+    // Comparison Bar: Typical 35% Public-Ratio New Build (67.23 ping excl. parking)
+    ctx.fillStyle = '#5C646B';
+    ctx.font = '600 12.5px "Noto Sans TC", sans-serif';
+    ctx.fillText('對照：同扣車面積 67.23 坪新大樓（公設 35%）', 14, 138);
+
+    const by2 = 148, bh2 = 30;
+    const realNew = 67.23 * 0.65;
+    const pubNew = 67.23 * 0.35;
+    const wReal = (realNew / 74.93) * bw * prog;
+    const wPub = (pubNew / 74.93) * bw * prog;
+    ctx.fillStyle = '#7E8E87';
+    ctx.fillRect(bx, by2, wReal, bh2);
+    ctx.fillStyle = '#D5CDC2';
+    ctx.fillRect(bx + wReal, by2, wPub, bh2);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '600 11px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    if (wReal > 60) ctx.fillText(`實得約 ${realNew.toFixed(1)} 坪`, bx + wReal / 2, by2 + 19);
+    ctx.fillStyle = '#5C646B';
+    if (wPub > 50) ctx.fillText(`虛坪公設 ${pubNew.toFixed(1)} 坪`, bx + wReal + wPub / 2, by2 + 19);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#2C4238';
+    ctx.font = '700 12px "Noto Sans TC", sans-serif';
+    ctx.fillText('差距：天母雅廬實坪多出約 21 坪（相當於多一間兩房）', 14, 202);
+  }
+
+  // ---- SCENE 05 CANVAS: Tianmu Lifestyle Concentric Radar ----
+  function drawLifestyleRadar(t) {
+    if (!cRadar) return;
+    const { ctx, w, h } = cRadar;
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2 + 4;
+
+    ctx.fillStyle = '#FAF8F4';
+    ctx.fillRect(0, 0, w, h);
+
+    // Concentric distance rings
+    [{ r: 52, lbl: '步行 3 分' }, { r: 96, lbl: '步行 5 分' }, { r: 120, lbl: '車程 8 分' }].forEach((rg, i) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+      ctx.strokeStyle = i === 1 ? 'rgba(166,137,91,0.42)' : 'rgba(44,66,56,0.18)';
+      ctx.setLineDash([4, 4]); ctx.lineWidth = 1.1; ctx.stroke(); ctx.setLineDash([]);
+    });
+
+    // Subtle radar pulse
+    const rp = ((t * 0.45) % 1) * 120;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rp, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(166, 137, 91, ${(1 - rp / 120) * 0.45})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Center hub
+    ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+    ctx.fillStyle = '#2C4238'; ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 10.5px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('雅廬', cx, cy + 4);
+
+    // 6 Cleanly spaced landmark nodes
+    const marks = [
+      { ang: -2.45, r: 86, ox: -54, oy: -12, txt: '新光三越・高島屋', col: '#A6895B' },
+      { ang: -0.68, r: 86, ox: 56, oy: -14, txt: '天和・運動公園', col: '#2C4238' },
+      { ang: 0.12,  r: 108, ox: 46, oy: 4,  txt: '三玉・天母國中', col: '#2C4238' },
+      { ang: 0.85,  r: 96, ox: 56, oy: 18,  txt: '美國・日僑學校', col: '#A6895B' },
+      { ang: 2.38,  r: 106, ox: -56, oy: 18, txt: '台北榮總・振興', col: '#2C4238' },
+      { ang: 3.05,  r: 82, ox: -56, oy: -2, txt: '華琪市場・全聯', col: '#1A2024' }
+    ];
+    marks.forEach((m) => {
+      const px = cx + Math.cos(m.ang) * m.r;
+      const py = cy + Math.sin(m.ang) * m.r;
+      const lx = Math.max(66, Math.min(w - 66, px + m.ox));
+      const ly = Math.max(22, Math.min(h - 18, py + m.oy));
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(lx, ly);
+      ctx.strokeStyle = 'rgba(44,66,56,0.25)'; ctx.lineWidth = 1; ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = m.col; ctx.fill();
+
+      ctx.beginPath(); ctx.roundRect(lx - 58, ly - 13, 116, 24, 12);
+      ctx.fillStyle = '#FFFFFF'; ctx.fill();
+      ctx.strokeStyle = m.col; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#22262A';
+      ctx.font = '600 10.5px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(m.txt, lx, ly + 3);
+    });
+  }
+
+  // ---- SCENE 08 CANVAS: Strict Same-Tier / Similar-Age Nearby Comps Chart ----
+  const compBars = [
+    { lbl: '★ 本案 天母雅廬 7F 頂樓', sub: '扣車67.23坪・現行開價', val: 98.62, self: true },
+    { lbl: '115/02 天玉街 7F 華廈', sub: '55.51坪・4,258萬 (平台扣)', val: 93.19, hi: true },
+    { lbl: '115/01 天母東路 5F 華廈', sub: '61.66坪・4,340萬 (平台扣)', val: 81.30, peer: true },
+    { lbl: '114/12 天母東路 6F 華廈', sub: '34.38坪・2,750萬 (無車位)', val: 79.99, peer: true },
+    { lbl: '115/03 天母東43巷 4F 華廈', sub: '69.72坪・5,288萬 (含車未拆)', val: 75.85, peer: true },
+    { lbl: '114/12 天母東69巷 5F 華廈', sub: '55.04坪・4,150萬 (含車未拆)', val: 75.40, peer: true }
+  ];
+
+  function drawCompsChart() {
+    if (!cComps) return;
+    const { ctx, w, h } = cComps;
+    ctx.clearRect(0, 0, w, h);
+    const prog = easeIO(clamp01(sceneTime / 0.9));
+
+    const padL = 14, padR = 68, maxV = 112;
+    const barWMax = w - padL - padR;
+
+    // 75-81 同齡華廈主力成交帶 soft highlight band
+    const bandX1 = padL + (75 / maxV) * barWMax;
+    const bandX2 = padL + (81.5 / maxV) * barWMax;
+    ctx.fillStyle = 'rgba(44, 66, 56, 0.08)';
+    ctx.fillRect(bandX1, 14, bandX2 - bandX1, h - 28);
+
+    ctx.fillStyle = 'rgba(44, 66, 56, 0.55)';
+    ctx.font = '600 9.5px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('75–81主力帶', (bandX1 + bandX2) / 2, h - 6);
+
+    // 98.62 Current Asking Reference vertical dashed line
+    const refX = padL + (98.62 / maxV) * barWMax;
+    ctx.beginPath(); ctx.moveTo(refX, 14); ctx.lineTo(refX, h - 18);
+    ctx.strokeStyle = 'rgba(166, 137, 91, 0.55)';
+    ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+
+    compBars.forEach((b, i) => {
+      const y = 16 + i * 58;
+      const bw = (b.val / maxV) * barWMax * prog;
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = b.self ? '#8A6A38' : b.peer ? '#2C4238' : '#22262A';
+      ctx.font = (b.self || b.peer ? '700' : '600') + ' 11.8px "Noto Sans TC", sans-serif';
+      ctx.fillText(b.lbl, padL, y + 12);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#7A8187';
+      ctx.font = '400 10.2px "Noto Sans TC", sans-serif';
+      ctx.fillText(b.sub, w - 12, y + 12);
+
+      ctx.fillStyle = '#F2EFE9';
+      ctx.beginPath(); ctx.roundRect(padL, y + 19, barWMax, 20, 6); ctx.fill();
+
+      ctx.fillStyle = b.self ? '#A6895B' : b.peer ? '#2C4238' : '#7E8E87';
+      ctx.beginPath(); ctx.roundRect(padL, y + 19, Math.max(4, bw), 20, 6); ctx.fill();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = b.self ? '#8A6A38' : b.peer ? '#2C4238' : '#5C646B';
+      ctx.font = '700 11.5px "Cascadia Mono", sans-serif';
+      ctx.fillText(`${b.val.toFixed(2)}萬`, padL + bw + 6, y + 33);
+    });
+  }
+
+  // ---- SCENE 09 CANVAS: Interactive 6-Competitor Scatter Plot ----
+  const competitors = [
+    { name: '遠雄天母', loc: '芝玉路一段｜18 年・4 樓', price: 6880, real: 43.5, meta: '建坪 71.71 坪 ｜ 主＋陽約 43.5 坪 ｜ 坡平 ｜ 開價 6,880 萬',
+      desc: '對手優勢：大基地公設齊全。<b>本案勝出：同預算卻為低樓層，合法實坪少天母雅廬逾 21 坪，且無 25 米棟距與頂樓花園。</b>' },
+    { name: '全陽豐會', loc: '中山北路五段｜2 年・高樓', price: 6800, real: 34.0, meta: '建坪約 63–72 坪 ｜ 主建約 33–35 坪 ｜ 坡平 ｜ 開價 6,800 萬',
+      desc: '對手優勢：屋齡僅 2 年鋼骨近捷運。<b>本案勝出：非天母東路正核心，主建物少雅廬約 20 坪，空間尺度差距顯著。</b>' },
+    { name: '天母真園', loc: '德行東路｜23 年・1 樓', price: 6600, real: 44.25, meta: '建坪 71.31 坪 ｜ 主＋陽 44.25 坪 ｜ 坡平 ｜ 開價 6,600 萬',
+      desc: '對手優勢：中庭管理佳。<b>本案勝出：1 樓隱私與採光較弱，合法實坪少天母雅廬逾 20 坪。</b>' },
+    { name: '至誠花園', loc: '至誠路一段｜18 年・1 樓', price: 6588, real: 31.21, meta: '建坪 82.59 坪 ｜ 主＋陽 31.21 坪 ｜ 雙車 ｜ 開價 6,588 萬',
+      desc: '對手優勢：屋齡較新且配雙車位。<b>本案勝出：高公設 1 樓，合法實坪不到天母雅廬的一半（少逾 33 坪）。</b>' },
+    { name: '天母尊苑', loc: '天母東路｜40 年・3 樓', price: 6280, real: 62.38, meta: '建坪 82.55 坪 ｜ 主＋陽 62.38 坪 ｜ 坡平 ｜ 開價 6,280 萬',
+      desc: '對手優勢：同路段少見大實坪。<b>本案勝出：僅 3 樓低視野，無雅廬頂樓三面採光、25 米永久棟距與空中花園。</b>' },
+    { name: '忠誠福園', loc: '忠誠路一段｜42 年・6 樓', price: 5900, real: 53.21, meta: '建坪 70.31 坪 ｜ 主＋陽 53.21 坪 ｜ 坡平 ｜ 開價 5,900 萬',
+      desc: '對手優勢：忠誠路林蔭高樓。<b>本案勝出：合法實坪仍少天母雅廬逾 11 坪，且無頂樓立體空中花園與精裝現況。</b>' }
+  ];
+  let selComp = 0;
+
+  function drawScatter(t) {
+    if (!cScatter) return;
+    const { ctx, w, h } = cScatter;
+    ctx.clearRect(0, 0, w, h);
+    const prog = easeIO(clamp01(sceneTime / 0.75));
+
+    const pL = 52, pR = 26, pT = 26, pB = 42;
+    const pw = w - pL - pR, ph = h - pT - pB;
+    const xOf = (price) => pL + ((price - 5700) / (7200 - 5700)) * pw;
+    const yOf = (real) => pT + ph - ((real - 25) / (70 - 25)) * ph;
+
+    // Top-right winning quadrant soft tint
+    ctx.fillStyle = 'rgba(44, 66, 56, 0.06)';
+    ctx.fillRect(xOf(6300), pT, w - pR - xOf(6300), yOf(50) - pT);
+
+    // Grid & axes
+    ctx.strokeStyle = '#E6E0D6'; ctx.lineWidth = 1;
+    [30, 40, 50, 60].forEach((r) => {
+      const y = yOf(r);
+      ctx.beginPath(); ctx.moveTo(pL, y); ctx.lineTo(w - pR, y); ctx.stroke();
+      ctx.fillStyle = '#7A8187'; ctx.font = '500 10px "Cascadia Mono", sans-serif';
+      ctx.textAlign = 'right'; ctx.fillText(`${r}坪`, pL - 8, y + 3);
+    });
+    [5800, 6200, 6600, 7000].forEach((pr) => {
+      const x = xOf(pr);
+      ctx.beginPath(); ctx.moveTo(x, pT); ctx.lineTo(x, h - pB); ctx.stroke();
+      ctx.fillStyle = '#7A8187'; ctx.textAlign = 'center';
+      ctx.fillText(`${pr}萬`, x, h - 22);
+    });
+    ctx.fillStyle = '#5C646B'; ctx.font = '600 10.5px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'left'; ctx.fillText('合法實坪（主＋陽）', pL, 16);
+    ctx.textAlign = 'right'; ctx.fillText('公開開價（含車位）→', w - pR, h - 6);
+
+    // Competitor Dots
+    competitors.forEach((c, idx) => {
+      const x = xOf(c.price), y = yOf(c.real);
+      const isSel = idx === selComp;
+      ctx.beginPath();
+      ctx.arc(x, y, (isSel ? 8.5 : 6) * prog, 0, Math.PI * 2);
+      ctx.fillStyle = isSel ? '#2C4238' : '#8D969C';
+      ctx.fill();
+      if (isSel) {
+        ctx.beginPath();
+        ctx.arc(x, y, 13 + Math.sin(t * 4) * 2, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(44, 66, 56, 0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+      ctx.fillStyle = isSel ? '#1A2024' : '#5C646B';
+      ctx.font = (isSel ? '700' : '500') + ' 10.5px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      const yOff = idx === 2 ? 18 : -11;
+      ctx.fillText(c.name, x, y + yOff);
+    });
+
+    // ★ Target Property: 天母雅廬 (6,980萬, 64.69坪)
+    const tx = xOf(6980), ty = yOf(64.69);
+    const sx = xOf(competitors[selComp].price), sy = yOf(competitors[selComp].real);
+
+    // Highlight gap vector line between selected competitor and 天母雅廬
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tx, ty);
+    ctx.strokeStyle = 'rgba(166, 137, 91, 0.55)';
+    ctx.setLineDash([4, 4]); ctx.lineWidth = 1.4; ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.beginPath();
+    ctx.arc(tx, ty, 15 + Math.sin(t * 3) * 3, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(166, 137, 91, 0.22)'; ctx.fill();
+    ctx.beginPath();
+    ctx.arc(tx, ty, 9 * prog, 0, Math.PI * 2);
+    ctx.fillStyle = '#A6895B'; ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#8A6A38';
+    ctx.font = '700 12px "Noto Serif TC", serif';
+    ctx.fillText('★ 天母雅廬 64.69 坪', tx - 14, ty + 4);
+  }
+
+  // ---- SCENE 11 CANVAS: Interactive Architectural Blueprint (7F / Rooftop) ----
+  let floorMode = 0; // 0 = 7F, 1 = Rooftop
+  let floorBlend = 0;
+
+  function drawPlan(t, dt) {
+    if (!cPlan) return;
+    floorBlend += (floorMode - floorBlend) * Math.min(1, dt * 6);
+    const { ctx, w, h } = cPlan;
+    ctx.clearRect(0, 0, w, h);
+
+    // Architectural drafting paper grid
+    ctx.fillStyle = '#FAF8F4';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(44, 66, 56, 0.06)';
+    ctx.lineWidth = 1;
+    for (let x = 20; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 20; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    const draw7F = (alpha, yOff) => {
+      if (alpha < 0.02) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(0, yOff);
+
+      // 25m Vista South Daylight Arrows along top edge
+      ctx.fillStyle = '#A6895B';
+      ctx.font = '600 11px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('▲ 面向天母東路 25 米永久棟距・座北朝南三面採光 ▲', w / 2, 24);
+
+      // Outer structural shell
+      ctx.strokeStyle = '#2C4238'; ctx.lineWidth = 2.4;
+      ctx.strokeRect(36, 38, 408, 244);
+
+      // Front Scenic Balcony (10.15 ping)
+      ctx.fillStyle = 'rgba(166, 137, 91, 0.14)';
+      ctx.fillRect(38, 40, 250, 42);
+      ctx.strokeStyle = '#A6895B'; ctx.lineWidth = 1.2;
+      ctx.strokeRect(38, 40, 250, 42);
+      ctx.fillStyle = '#8A6A38'; ctx.font = '600 11.5px "Noto Sans TC", sans-serif';
+      ctx.fillText('景觀前陽台（合計 10.15 坪）', 163, 65);
+
+      // Expansive Living + Dining + Light Bar
+      ctx.fillStyle = 'rgba(44, 66, 56, 0.08)';
+      ctx.fillRect(38, 86, 250, 122);
+      ctx.strokeStyle = '#2C4238'; ctx.strokeRect(38, 86, 250, 122);
+      ctx.fillStyle = '#1A2024'; ctx.font = '700 14px "Noto Serif TC", serif';
+      ctx.fillText('大面寬迎賓客廳 × 正式餐廳', 163, 142);
+      ctx.fillStyle = '#5C646B'; ctx.font = '400 11px "Noto Sans TC", sans-serif';
+      ctx.fillText('主建物 54.54 坪大器尺度・三面開窗', 163, 162);
+
+      // Master Suite (Right-Top)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(294, 40, 148, 114);
+      ctx.strokeRect(294, 40, 148, 114);
+      ctx.fillStyle = '#1A2024'; ctx.font = '600 12.5px "Noto Serif TC", serif';
+      ctx.fillText('景觀主臥套房', 368, 94);
+      ctx.fillStyle = '#2C4238'; ctx.font = '400 10.5px "Noto Sans TC", sans-serif';
+      ctx.fillText('衛浴開窗・採光佳', 368, 113);
+
+      // Two Windowed Bedrooms (Bottom-Right)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(294, 158, 148, 122);
+      ctx.strokeRect(294, 158, 148, 122);
+      ctx.fillStyle = '#1A2024'; ctx.font = '600 12.5px "Noto Serif TC", serif';
+      ctx.fillText('雙採光次臥 / 書房', 368, 214);
+      ctx.fillStyle = '#5C646B'; ctx.font = '400 10.5px "Noto Sans TC", sans-serif';
+      ctx.fillText('方正格局零暗房', 368, 232);
+
+      // Kitchen + Private Inner Staircase to Rooftop (Bottom-Left)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(38, 212, 154, 68);
+      ctx.strokeRect(38, 212, 154, 68);
+      ctx.fillStyle = '#1A2024'; ctx.font = '600 12px "Noto Sans TC", sans-serif';
+      ctx.fillText('獨立廚區 × 後陽台', 115, 250);
+
+      ctx.fillStyle = 'rgba(166, 137, 91, 0.22)';
+      ctx.fillRect(196, 212, 92, 68);
+      ctx.strokeStyle = '#A6895B'; ctx.strokeRect(196, 212, 92, 68);
+      ctx.fillStyle = '#735526'; ctx.font = '700 11.5px "Noto Sans TC", sans-serif';
+      ctx.fillText('獨立內梯 ↑', 242, 243);
+      ctx.font = '400 10px "Noto Sans TC", sans-serif';
+      ctx.fillText('通往頂樓花園', 242, 260);
+      ctx.restore();
+    };
+
+    const drawRooftop = (alpha, yOff) => {
+      if (alpha < 0.02) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(0, yOff);
+
+      ctx.fillStyle = '#2C4238';
+      ctx.font = '600 11px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('頂樓立體空間構想（未登記增建不以登記坪數計價）', w / 2, 24);
+
+      ctx.strokeStyle = '#2C4238'; ctx.lineWidth = 2.2;
+      ctx.strokeRect(36, 38, 408, 244);
+
+      // Lush Open-Air Sky Garden Terrace (Top & Left)
+      ctx.fillStyle = 'rgba(44, 66, 56, 0.14)';
+      ctx.fillRect(38, 40, 404, 110);
+      ctx.strokeStyle = '#2C4238'; ctx.setLineDash([5, 4]);
+      ctx.strokeRect(38, 40, 404, 110); ctx.setLineDash([]);
+
+      // Stylized animated swaying garden foliage dots
+      [[82, 72], [134, 64], [362, 68], [408, 86], [72, 122]].forEach(([gx, gy], idx) => {
+        ctx.beginPath();
+        ctx.arc(gx + Math.sin(t * 1.4 + idx) * 2.5, gy, 14, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(44, 66, 56, 0.25)'; ctx.fill();
+      });
+      ctx.fillStyle = '#1E382D'; ctx.font = '700 15px "Noto Serif TC", serif';
+      ctx.fillText('天母私人露天空中花園・星光餐敘露臺', w / 2, 94);
+      ctx.fillStyle = '#4A6358'; ctx.font = '400 11px "Noto Sans TC", sans-serif';
+      ctx.fillText('推門即享綠意植栽與開闊山城遠眺視野', w / 2, 116);
+
+      // Rooftop Living / Tea Salon + Suite (Bottom)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(38, 156, 210, 124);
+      ctx.strokeStyle = '#A6895B'; ctx.strokeRect(38, 156, 210, 124);
+      ctx.fillStyle = '#1A2024'; ctx.font = '700 13.5px "Noto Serif TC", serif';
+      ctx.fillText('景觀起居廳 / 品茗書房', 143, 212);
+      ctx.fillStyle = '#5C646B'; ctx.font = '400 10.5px "Noto Sans TC", sans-serif';
+      ctx.fillText('獨立內梯銜接・採光通風佳', 143, 232);
+
+      ctx.fillStyle = 'rgba(166, 137, 91, 0.12)';
+      ctx.fillRect(254, 156, 188, 124);
+      ctx.strokeRect(254, 156, 188, 124);
+      ctx.fillStyle = '#1A2024'; ctx.font = '700 13.5px "Noto Serif TC", serif';
+      ctx.fillText('獨立臥室 × 完整衛浴', 348, 212);
+      ctx.fillStyle = '#735526'; ctx.font = '400 10.5px "Noto Sans TC", sans-serif';
+      ctx.fillText('長輩 / 歸國子女獨立套房', 348, 232);
+      ctx.restore();
+    };
+
+    draw7F(1 - floorBlend, floorBlend * 70);
+    drawRooftop(floorBlend, -(1 - floorBlend) * 70);
+  }
+
+  /* =========================================================
+     5. SCENE CONTROLLER, TOUCH SWIPE & AUTO-CINEMA MODE
+     ========================================================= */
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const total = scenes.length;
+  let current = 0;
+  let autoPlay = false;
+  let autoTimer = null;
+
+  const pgCurr = document.getElementById('pg-curr');
+  const cutPill = document.getElementById('hud-cut-pill');
+  const barsWrap = document.getElementById('story-bars');
+  const drawer = document.getElementById('index-drawer');
+  const idxList = document.getElementById('idx-list');
+
+  const titles = [
+    '天母雅廬・頂樓私邸封面',
+    '提案目的：不打價格戰',
+    '74.93 坪權狀精準拆解',
+    '五大高資產稀缺亮點',
+    '天母東路 5 分鐘生活學區圈',
+    '目前銷售現況判讀與破局',
+    '同社區實登：近 5 年 0 釋出',
+    '周邊近 1 年實登精準分層',
+    '屋主真實對手：6 大競品勝出',
+    '稅費結構 × 賣方實拿試算',
+    '設計視角：7F × 頂樓花園',
+    '精準客群 × 影音與帶看策略',
+    '簡琛祐優勢・百億圓璽・承諾',
+    '60 日高速銷售＆一鍵加 LINE'
+  ];
+
+  const barEls = [];
+  const idxEls = [];
+  titles.forEach((tt, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'story-seg' + (i === 0 ? ' curr' : '');
+    seg.innerHTML = '<div class="story-seg-fill"></div>';
+    barsWrap.appendChild(seg);
+    barEls.push(seg);
+
+    const item = document.createElement('div');
+    item.className = 'idx-item' + (i === 0 ? ' curr' : '');
+    item.innerHTML = `<div class="n">${String(i + 1).padStart(2, '0')} / 14</div><div class="t">${tt}</div>`;
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sfx.unlock();
+      drawer.classList.remove('open');
+      goTo(i);
+    });
+    idxList.appendChild(item);
+    idxEls.push(item);
+  });
+
+  function applyTheme(theme) {
+    const root = document.documentElement;
+    if (theme === 'ivory') {
+      root.style.setProperty('--outer-bg', '#E6E1D8');
+      stage.style.backgroundColor = '#F6F4F0';
+      root.style.setProperty('--hud-ink', '#1A2024');
+      root.style.setProperty('--hud-dim', 'rgba(26, 32, 36, 0.56)');
+      root.style.setProperty('--hud-border', 'rgba(26, 32, 36, 0.18)');
+      root.style.setProperty('--hud-pill', 'rgba(255, 255, 255, 0.72)');
+      root.style.setProperty('--hud-accent', '#2C4238');
+    } else if (theme === 'pine') {
+      root.style.setProperty('--outer-bg', '#17231E');
+      stage.style.backgroundColor = '#2C4238';
+      root.style.setProperty('--hud-ink', '#F6F4F0');
+      root.style.setProperty('--hud-dim', 'rgba(246, 244, 240, 0.58)');
+      root.style.setProperty('--hud-border', 'rgba(246, 244, 240, 0.22)');
+      root.style.setProperty('--hud-pill', 'rgba(20, 32, 27, 0.55)');
+      root.style.setProperty('--hud-accent', '#D4BA8B');
+    } else {
+      root.style.setProperty('--outer-bg', '#111518');
+      stage.style.backgroundColor = '#1A2024';
+      root.style.setProperty('--hud-ink', '#F6F4F0');
+      root.style.setProperty('--hud-dim', 'rgba(246, 244, 240, 0.56)');
+      root.style.setProperty('--hud-border', 'rgba(246, 244, 240, 0.18)');
+      root.style.setProperty('--hud-pill', 'rgba(26, 32, 36, 0.55)');
+      root.style.setProperty('--hud-accent', '#D4BA8B');
+    }
+  }
+
+  let cutBadgeTimer = null;
+  function flashCut(lbl) {
+    clearTimeout(cutBadgeTimer);
+    if (!lbl) { cutPill.classList.remove('show'); return; }
+    cutPill.textContent = lbl;
+    cutPill.classList.add('show');
+    cutBadgeTimer = setTimeout(() => cutPill.classList.remove('show'), 1250);
+  }
+
+  function finishTransition() {
+    if (!tr.active) return;
+    tr.active = false;
+    scenes.forEach((s, i) => {
+      s.classList.remove('exiting');
+      s.classList.toggle('active', i === tr.to);
+    });
+    current = tr.to;
+    applyTheme(scenes[current].dataset.theme);
+    fxCv.ctx.clearRect(0, 0, 540, 960);
+  }
+
+  function goTo(target) {
+    if (target < 0 || target >= total) return;
+    if (tr.active) finishTransition();
+    if (target === current) return;
+
+    const from = current;
+    const dir = target > from ? 1 : -1;
+    const key = `${from}->${target}`;
+
+    scenes.forEach((s) => s.classList.remove('active', 'exiting'));
+    scenes[from].classList.add('exiting');
+
+    tr.active = true;
+    tr.from = from;
+    tr.to = target;
+    tr.elapsed = 0;
+    tr.dur = 0.72;
+    tr.swapped = false;
+
+    current = target;
+    sceneTime = 0;
+
+    pgCurr.textContent = String(current + 1).padStart(2, '0');
+    barEls.forEach((b, i) => {
+      b.classList.toggle('done', i < current);
+      b.classList.toggle('curr', i === current);
+    });
+    idxEls.forEach((el, i) => el.classList.toggle('curr', i === current));
+    flashCut(cutNames[key] || '');
+    sfx.playCut(current, dir);
+
+    if (autoPlay) scheduleAuto();
+  }
+
+  function next() { if (current < total - 1) goTo(current + 1); }
+  function prev() { if (current > 0) goTo(current - 1); }
+
+  function scheduleAuto() {
+    clearTimeout(autoTimer);
+    if (!autoPlay) return;
+    const ms = current === 0 ? 3200 : current === 13 ? 7000 : 5200;
+    autoTimer = setTimeout(() => {
+      if (!autoPlay) return;
+      if (current < total - 1) next();
+      else toggleAuto(false);
+    }, ms);
+  }
+
+  function toggleAuto(force) {
+    autoPlay = typeof force === 'boolean' ? force : !autoPlay;
+    const btn = document.getElementById('btn-auto');
+    btn.classList.toggle('on', autoPlay);
+    btn.textContent = autoPlay ? '⏸ 自動中' : '▶ 自動';
+    if (autoPlay) scheduleAuto();
+    else clearTimeout(autoTimer);
+  }
+
+  /* =========================================================
+     6. INTERACTIVE WIDGETS, TOUCH SWIPE & CONTROLS
+     ========================================================= */
+  document.addEventListener('pointerdown', () => sfx.unlock(), { once: true });
+
+  // Tap anywhere non-interactive -> advance
+  stage.addEventListener('click', (e) => {
+    if (drawer.classList.contains('open')) return;
+    if (e.target.closest('button, a, input, .hud-btns, .hud-nav-mini, .hud-page, .s09-chips, .s10-presets, .s10-calc, .s10-tax-tabs, .s11-tabs')) return;
+    sfx.unlock();
+    stage.focus({ preventScroll: true });
+    next();
+  });
+
+  // Mobile vertical swipe up/down
+  let touchY0 = null;
+  stage.addEventListener('touchstart', (e) => {
+    if (e.target.closest('input')) return;
+    touchY0 = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (touchY0 === null) return;
+    const dy = touchY0 - e.changedTouches[0].clientY;
+    touchY0 = null;
+    if (Math.abs(dy) > 42) {
+      sfx.unlock();
+      if (dy > 0) next(); else prev();
+    }
+  }, { passive: true });
+
+  // Mouse wheel smooth slide navigation (debounced)
+  let wheelLock = 0;
+  stage.addEventListener('wheel', (e) => {
+    const now = performance.now();
+    if (now - wheelLock < 550 || drawer.classList.contains('open')) return;
+    if (Math.abs(e.deltaY) > 20) {
+      wheelLock = now;
+      if (e.deltaY > 0) next(); else prev();
+    }
+  }, { passive: true });
+
+  document.getElementById('btn-start').addEventListener('click', (e) => { e.stopPropagation(); sfx.unlock(); next(); });
+  document.getElementById('btn-prev').addEventListener('click', (e) => { e.stopPropagation(); sfx.unlock(); prev(); });
+  document.getElementById('btn-next').addEventListener('click', (e) => { e.stopPropagation(); sfx.unlock(); next(); });
+  document.getElementById('btn-auto').addEventListener('click', (e) => { e.stopPropagation(); sfx.unlock(); toggleAuto(); });
+  document.getElementById('btn-audio').addEventListener('click', (e) => { e.stopPropagation(); sfx.toggleMute(); });
+  document.getElementById('btn-fs').addEventListener('click', (e) => {
+    e.stopPropagation(); sfx.unlock();
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+  document.getElementById('btn-index').addEventListener('click', (e) => {
+    e.stopPropagation(); sfx.unlock(); drawer.classList.toggle('open');
+  });
+  document.getElementById('btn-close-idx').addEventListener('click', (e) => {
+    e.stopPropagation(); drawer.classList.remove('open');
+  });
+
+  // Scene 09 Competitor Switcher
+  document.querySelectorAll('.comp-chip').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); sfx.unlock();
+      selComp = Number(btn.dataset.c);
+      document.querySelectorAll('.comp-chip').forEach((b, i) => b.classList.toggle('active', i === selComp));
+      const c = competitors[selComp];
+      document.getElementById('cd-title').textContent = `${c.name}（${c.loc}）`;
+      document.getElementById('cd-meta').textContent = c.meta;
+      document.getElementById('cd-desc').innerHTML = c.desc;
+      sfx.chime(440 + selComp * 35, 0.045, 0.45);
+    });
+  });
+
+  // Scene 10 Interactive Tax & Net-Proceeds Calculator (Neutral, Zero Price Hype)
+  const slider = document.getElementById('price-slider');
+  function updateCalc(price) {
+    const p = Number(price);
+    const unit = (p - 350) / 67.23;
+    const fee = p * 0.04;
+    const after = p - fee;
+    document.getElementById('calc-price').textContent = `${p.toLocaleString('en-US')} 萬`;
+    document.getElementById('calc-unit').textContent = Math.abs(p - 6980) < 5
+      ? `扣車 ${unit.toFixed(2)} 萬/坪（現行開價）`
+      : `換算扣車 ${unit.toFixed(2)} 萬/坪`;
+    document.getElementById('calc-fee').textContent = `${fee.toFixed(1)} 萬`;
+    document.getElementById('calc-after').textContent = `${after.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} 萬`;
+    document.querySelectorAll('.tier-btn').forEach((b) => b.classList.toggle('active', Math.abs(Number(b.dataset.p) - p) < 12));
+  }
+  slider.addEventListener('input', (e) => { updateCalc(e.target.value); });
+  document.querySelectorAll('.tier-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); sfx.unlock();
+      slider.value = btn.dataset.p;
+      updateCalc(btn.dataset.p);
+      sfx.chime(520, 0.045, 0.45);
+    });
+  });
+  updateCalc(6266);
+
+  // Scene 10 Tax Regime Switcher (New vs Old System)
+  document.querySelectorAll('.tax-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); sfx.unlock();
+      const mode = btn.dataset.t;
+      document.querySelectorAll('.tax-tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      document.getElementById('tax-panel-new').classList.toggle('active', mode === 'new');
+      document.getElementById('tax-panel-old').classList.toggle('active', mode === 'old');
+      sfx.chime(560, 0.04, 0.4);
+    });
+  });
+
+  // Scene 11 Floor Toggle (7F / Rooftop)
+  document.querySelectorAll('.floor-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); sfx.unlock();
+      floorMode = Number(btn.dataset.f);
+      document.querySelectorAll('.floor-btn').forEach((b, i) => b.classList.toggle('active', i === floorMode));
+      sfx.chime(floorMode === 0 ? 440 : 587.33, 0.045, 0.5);
+    });
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) { drawer.classList.remove('open'); return; }
+    if (drawer.classList.contains('open')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault(); next();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault(); prev();
+    } else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+    else if (e.key === 'a' || e.key === 'A') toggleAuto();
+    else if (e.key === 'm' || e.key === 'M') sfx.toggleMute();
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  applyTheme('dark');
+
+  /* =========================================================
+     7. UNIFIED 60FPS ANIMATION & MATCH-CUT LOOP
+     ========================================================= */
+  let lastT = performance.now();
+  const t0 = lastT;
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastT) * 0.001);
+    lastT = now;
+    const t = (now - t0) * 0.001;
+    sceneTime += dt;
+
+    const activeTheme = tr.active && !tr.swapped
+      ? scenes[tr.from].dataset.theme
+      : scenes[current].dataset.theme;
+    renderAmbient(t, dt, activeTheme);
+
+    if (tr.active) {
+      tr.elapsed += dt;
+      const p = clamp01(tr.elapsed / tr.dur);
+      if (!tr.swapped && p >= 0.42) {
+        tr.swapped = true;
+        scenes[tr.from].classList.remove('exiting');
+        scenes[tr.to].classList.add('active');
+        applyTheme(scenes[tr.to].dataset.theme);
+        sceneTime = 0;
+      }
+      renderMatchCutFX(tr.from, tr.to, p);
+      if (p >= 1) {
+        tr.active = false;
+        fxCv.ctx.clearRect(0, 0, 540, 960);
+      }
+    }
+
+    // Active Scene Canvas Data Visuals
+    if (current === 2) drawAreaChart();
+    else if (current === 4) drawLifestyleRadar(t);
+    else if (current === 7) drawCompsChart();
+    else if (current === 8) drawScatter(t);
+    else if (current === 10) drawPlan(t, dt);
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
